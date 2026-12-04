@@ -1,0 +1,1881 @@
+{
+  "kind": "study2b_phase1_frozen_pilot_report_v1",
+  "schema_version": "overtake_contract_v1",
+  "executor_version": "m25d_joint_envelope_tracker_v2_oneshot",
+  "action_spec_hash": "8034d5ea7addde49",
+  "latency_assumption": "Latency-free decision-quality evaluation at encounter trigger (inference delay excluded from driving outcome; model vs prep timing reported separately).",
+  "s2b_cal_untouched": true,
+  "wall_s": 873.7,
+  "live_adapter_parity_check": {
+    "n_encounters": 5,
+    "n_models": 6,
+    "total_live_branches_checked": 60,
+    "mismatches": 0,
+    "exact_parity_passed": true
+  },
+  "order_sensitivity_6perm_dev": {
+    "kev_0_8b": {
+      "model": "kev_0_8b",
+      "n_dev_encounters": 14,
+      "n_permutations_per_encounter": 6,
+      "encounters_with_any_flip": 14,
+      "any_flip_rate_pct": 100.0,
+      "non_canonical_view_flip_rate_pct": 60.0
+    },
+    "raw_qwen_base": {
+      "model": "raw_qwen_base",
+      "n_dev_encounters": 14,
+      "n_permutations_per_encounter": 6,
+      "encounters_with_any_flip": 14,
+      "any_flip_rate_pct": 100.0,
+      "non_canonical_view_flip_rate_pct": 60.0
+    },
+    "m2_qwen_ops_lora": {
+      "model": "m2_qwen_ops_lora",
+      "n_dev_encounters": 14,
+      "n_permutations_per_encounter": 6,
+      "encounters_with_any_flip": 8,
+      "any_flip_rate_pct": 57.14,
+      "non_canonical_view_flip_rate_pct": 22.86
+    }
+  },
+  "panels": {
+    "combined_dev_plus_diag": {
+      "FOLLOW": {
+        "summary": {
+          "n_encounters": 23,
+          "n_runs_R1_R2": 46,
+          "clean_gates": 46,
+          "clean_gate_pct": 100.0,
+          "clean_passes": 0,
+          "ego_contacts": 0,
+          "opp_only_contacts": 0,
+          "walls": 0,
+          "off_track": 0,
+          "timeouts": 0,
+          "delegated_count": 0,
+          "initial_shield_rejections": 0,
+          "dynamic_aborts_runs": 0,
+          "truncated_calls": 0,
+          "raw_proposal_dist": {
+            "FOLLOW": 23
+          },
+          "accepted_macro_dist": {
+            "FOLLOW": 23
+          },
+          "eligible_oracle_n": 23,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 69.57,
+            "0.15": 73.91,
+            "0.20": 78.26
+          },
+          "conditional_set_nll_eps_0_15": 5.4061,
+          "prep_p50_ms": 0.0,
+          "infer_p50_ms": 0.0,
+          "infer_p95_ms": 0.0
+        },
+        "vs_OUTSIDE_RULE": {
+          "n_source_matches": 23,
+          "n_runs_R1_R2": 46,
+          "paired_clean": {
+            "both": 45,
+            "rescue": 1,
+            "regression": 0,
+            "neither": 0
+          },
+          "clean_diff_pp": 2.17,
+          "clean_diff_ci95_pp": [
+            0.0,
+            6.52
+          ],
+          "ego_contacts_paired": {
+            "prevented": 1,
+            "new": 0,
+            "shared": 0
+          },
+          "common_clean_n": 45,
+          "mean_delta_t_base_minus_cand_s": -0.243,
+          "delta_t_ci95_s": [
+            -0.4468,
+            -0.0808
+          ]
+        },
+        "vs_KINEMATIC_RULE": {
+          "n_source_matches": 23,
+          "n_runs_R1_R2": 46,
+          "paired_clean": {
+            "both": 45,
+            "rescue": 1,
+            "regression": 0,
+            "neither": 0
+          },
+          "clean_diff_pp": 2.17,
+          "clean_diff_ci95_pp": [
+            0.0,
+            6.52
+          ],
+          "ego_contacts_paired": {
+            "prevented": 1,
+            "new": 0,
+            "shared": 0
+          },
+          "common_clean_n": 45,
+          "mean_delta_t_base_minus_cand_s": -0.2185,
+          "delta_t_ci95_s": [
+            -0.4266,
+            -0.0497
+          ]
+        },
+        "vs_FOLLOW": null
+      },
+      "OUTSIDE_RULE": {
+        "summary": {
+          "n_encounters": 23,
+          "n_runs_R1_R2": 46,
+          "clean_gates": 45,
+          "clean_gate_pct": 97.83,
+          "clean_passes": 5,
+          "ego_contacts": 1,
+          "opp_only_contacts": 0,
+          "walls": 0,
+          "off_track": 0,
+          "timeouts": 0,
+          "delegated_count": 0,
+          "initial_shield_rejections": 0,
+          "dynamic_aborts_runs": 6,
+          "truncated_calls": 0,
+          "raw_proposal_dist": {
+            "PASS_RIGHT": 4,
+            "FOLLOW": 13,
+            "PASS_LEFT": 6
+          },
+          "accepted_macro_dist": {
+            "PASS_RIGHT": 4,
+            "FOLLOW": 13,
+            "PASS_LEFT": 6
+          },
+          "eligible_oracle_n": 23,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 95.65,
+            "0.15": 95.65,
+            "0.20": 95.65
+          },
+          "conditional_set_nll_eps_0_15": 0.901,
+          "prep_p50_ms": 0.0,
+          "infer_p50_ms": 0.0,
+          "infer_p95_ms": 0.0
+        },
+        "vs_OUTSIDE_RULE": null,
+        "vs_KINEMATIC_RULE": {
+          "n_source_matches": 23,
+          "n_runs_R1_R2": 46,
+          "paired_clean": {
+            "both": 45,
+            "rescue": 0,
+            "regression": 0,
+            "neither": 1
+          },
+          "clean_diff_pp": 0.0,
+          "clean_diff_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 0,
+            "shared": 1
+          },
+          "common_clean_n": 45,
+          "mean_delta_t_base_minus_cand_s": 0.0244,
+          "delta_t_ci95_s": [
+            -0.0044,
+            0.0602
+          ]
+        },
+        "vs_FOLLOW": {
+          "n_source_matches": 23,
+          "n_runs_R1_R2": 46,
+          "paired_clean": {
+            "both": 45,
+            "rescue": 0,
+            "regression": 1,
+            "neither": 0
+          },
+          "clean_diff_pp": -2.17,
+          "clean_diff_ci95_pp": [
+            -6.52,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 1,
+            "shared": 0
+          },
+          "common_clean_n": 45,
+          "mean_delta_t_base_minus_cand_s": 0.243,
+          "delta_t_ci95_s": [
+            0.0808,
+            0.4468
+          ]
+        }
+      },
+      "KINEMATIC_RULE": {
+        "summary": {
+          "n_encounters": 23,
+          "n_runs_R1_R2": 46,
+          "clean_gates": 45,
+          "clean_gate_pct": 97.83,
+          "clean_passes": 6,
+          "ego_contacts": 1,
+          "opp_only_contacts": 0,
+          "walls": 0,
+          "off_track": 0,
+          "timeouts": 0,
+          "delegated_count": 0,
+          "initial_shield_rejections": 0,
+          "dynamic_aborts_runs": 5,
+          "truncated_calls": 0,
+          "raw_proposal_dist": {
+            "PASS_RIGHT": 3,
+            "FOLLOW": 13,
+            "PASS_LEFT": 7
+          },
+          "accepted_macro_dist": {
+            "PASS_RIGHT": 3,
+            "FOLLOW": 13,
+            "PASS_LEFT": 7
+          },
+          "eligible_oracle_n": 23,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 82.61,
+            "0.15": 86.96,
+            "0.20": 91.3
+          },
+          "conditional_set_nll_eps_0_15": 2.703,
+          "prep_p50_ms": 0.0,
+          "infer_p50_ms": 0.0,
+          "infer_p95_ms": 0.0
+        },
+        "vs_OUTSIDE_RULE": {
+          "n_source_matches": 23,
+          "n_runs_R1_R2": 46,
+          "paired_clean": {
+            "both": 45,
+            "rescue": 0,
+            "regression": 0,
+            "neither": 1
+          },
+          "clean_diff_pp": 0.0,
+          "clean_diff_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 0,
+            "shared": 1
+          },
+          "common_clean_n": 45,
+          "mean_delta_t_base_minus_cand_s": -0.0244,
+          "delta_t_ci95_s": [
+            -0.0602,
+            0.0044
+          ]
+        },
+        "vs_KINEMATIC_RULE": null,
+        "vs_FOLLOW": {
+          "n_source_matches": 23,
+          "n_runs_R1_R2": 46,
+          "paired_clean": {
+            "both": 45,
+            "rescue": 0,
+            "regression": 1,
+            "neither": 0
+          },
+          "clean_diff_pp": -2.17,
+          "clean_diff_ci95_pp": [
+            -6.52,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 1,
+            "shared": 0
+          },
+          "common_clean_n": 45,
+          "mean_delta_t_base_minus_cand_s": 0.2185,
+          "delta_t_ci95_s": [
+            0.0497,
+            0.4266
+          ]
+        }
+      },
+      "kev_0_8b": {
+        "summary": {
+          "n_encounters": 23,
+          "n_runs_R1_R2": 46,
+          "clean_gates": 45,
+          "clean_gate_pct": 97.83,
+          "clean_passes": 1,
+          "ego_contacts": 1,
+          "opp_only_contacts": 0,
+          "walls": 0,
+          "off_track": 0,
+          "timeouts": 0,
+          "delegated_count": 0,
+          "initial_shield_rejections": 15,
+          "dynamic_aborts_runs": 10,
+          "truncated_calls": 0,
+          "raw_proposal_dist": {
+            "PASS_RIGHT": 23
+          },
+          "accepted_macro_dist": {
+            "PASS_RIGHT": 8,
+            "FOLLOW": 15
+          },
+          "eligible_oracle_n": 23,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 17.39,
+            "0.15": 17.39,
+            "0.20": 21.74
+          },
+          "conditional_set_nll_eps_0_15": 1.34,
+          "prep_p50_ms": 0.511,
+          "infer_p50_ms": 3937.12,
+          "infer_p95_ms": 4896.41
+        },
+        "vs_OUTSIDE_RULE": {
+          "n_source_matches": 23,
+          "n_runs_R1_R2": 46,
+          "paired_clean": {
+            "both": 45,
+            "rescue": 0,
+            "regression": 0,
+            "neither": 1
+          },
+          "clean_diff_pp": 0.0,
+          "clean_diff_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 0,
+            "shared": 1
+          },
+          "common_clean_n": 45,
+          "mean_delta_t_base_minus_cand_s": -0.2044,
+          "delta_t_ci95_s": [
+            -0.4089,
+            -0.0348
+          ]
+        },
+        "vs_KINEMATIC_RULE": {
+          "n_source_matches": 23,
+          "n_runs_R1_R2": 46,
+          "paired_clean": {
+            "both": 45,
+            "rescue": 0,
+            "regression": 0,
+            "neither": 1
+          },
+          "clean_diff_pp": 0.0,
+          "clean_diff_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 0,
+            "shared": 1
+          },
+          "common_clean_n": 45,
+          "mean_delta_t_base_minus_cand_s": -0.18,
+          "delta_t_ci95_s": [
+            -0.3884,
+            -0.0037
+          ]
+        },
+        "vs_FOLLOW": {
+          "n_source_matches": 23,
+          "n_runs_R1_R2": 46,
+          "paired_clean": {
+            "both": 45,
+            "rescue": 0,
+            "regression": 1,
+            "neither": 0
+          },
+          "clean_diff_pp": -2.17,
+          "clean_diff_ci95_pp": [
+            -6.52,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 1,
+            "shared": 0
+          },
+          "common_clean_n": 45,
+          "mean_delta_t_base_minus_cand_s": 0.0385,
+          "delta_t_ci95_s": [
+            -0.0391,
+            0.1484
+          ]
+        }
+      },
+      "raw_qwen_base": {
+        "summary": {
+          "n_encounters": 23,
+          "n_runs_R1_R2": 46,
+          "clean_gates": 46,
+          "clean_gate_pct": 100.0,
+          "clean_passes": 5,
+          "ego_contacts": 0,
+          "opp_only_contacts": 0,
+          "walls": 0,
+          "off_track": 0,
+          "timeouts": 0,
+          "delegated_count": 0,
+          "initial_shield_rejections": 12,
+          "dynamic_aborts_runs": 13,
+          "truncated_calls": 0,
+          "raw_proposal_dist": {
+            "PASS_LEFT": 23
+          },
+          "accepted_macro_dist": {
+            "PASS_LEFT": 11,
+            "FOLLOW": 12
+          },
+          "eligible_oracle_n": 23,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 26.09,
+            "0.15": 26.09,
+            "0.20": 30.43
+          },
+          "conditional_set_nll_eps_0_15": 1.1121,
+          "prep_p50_ms": 0.539,
+          "infer_p50_ms": 2010.04,
+          "infer_p95_ms": 2327.66
+        },
+        "vs_OUTSIDE_RULE": {
+          "n_source_matches": 23,
+          "n_runs_R1_R2": 46,
+          "paired_clean": {
+            "both": 45,
+            "rescue": 1,
+            "regression": 0,
+            "neither": 0
+          },
+          "clean_diff_pp": 2.17,
+          "clean_diff_ci95_pp": [
+            0.0,
+            6.52
+          ],
+          "ego_contacts_paired": {
+            "prevented": 1,
+            "new": 0,
+            "shared": 0
+          },
+          "common_clean_n": 45,
+          "mean_delta_t_base_minus_cand_s": -0.1237,
+          "delta_t_ci95_s": [
+            -0.2396,
+            -0.0348
+          ]
+        },
+        "vs_KINEMATIC_RULE": {
+          "n_source_matches": 23,
+          "n_runs_R1_R2": 46,
+          "paired_clean": {
+            "both": 45,
+            "rescue": 1,
+            "regression": 0,
+            "neither": 0
+          },
+          "clean_diff_pp": 2.17,
+          "clean_diff_ci95_pp": [
+            0.0,
+            6.52
+          ],
+          "ego_contacts_paired": {
+            "prevented": 1,
+            "new": 0,
+            "shared": 0
+          },
+          "common_clean_n": 45,
+          "mean_delta_t_base_minus_cand_s": -0.0993,
+          "delta_t_ci95_s": [
+            -0.2152,
+            -0.013
+          ]
+        },
+        "vs_FOLLOW": {
+          "n_source_matches": 23,
+          "n_runs_R1_R2": 46,
+          "paired_clean": {
+            "both": 46,
+            "rescue": 0,
+            "regression": 0,
+            "neither": 0
+          },
+          "clean_diff_pp": 0.0,
+          "clean_diff_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 0,
+            "shared": 0
+          },
+          "common_clean_n": 46,
+          "mean_delta_t_base_minus_cand_s": 0.1167,
+          "delta_t_ci95_s": [
+            -0.0493,
+            0.319
+          ]
+        }
+      },
+      "m2_qwen_ops_lora": {
+        "summary": {
+          "n_encounters": 23,
+          "n_runs_R1_R2": 46,
+          "clean_gates": 45,
+          "clean_gate_pct": 97.83,
+          "clean_passes": 6,
+          "ego_contacts": 1,
+          "opp_only_contacts": 0,
+          "walls": 0,
+          "off_track": 0,
+          "timeouts": 0,
+          "delegated_count": 0,
+          "initial_shield_rejections": 9,
+          "dynamic_aborts_runs": 17,
+          "truncated_calls": 0,
+          "raw_proposal_dist": {
+            "PASS_LEFT": 7,
+            "PASS_RIGHT": 14,
+            "FOLLOW": 2
+          },
+          "accepted_macro_dist": {
+            "PASS_LEFT": 7,
+            "FOLLOW": 11,
+            "PASS_RIGHT": 5
+          },
+          "eligible_oracle_n": 23,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 21.74,
+            "0.15": 21.74,
+            "0.20": 30.43
+          },
+          "conditional_set_nll_eps_0_15": 2.3565,
+          "prep_p50_ms": 0.014,
+          "infer_p50_ms": 2496.32,
+          "infer_p95_ms": 3008.72
+        },
+        "vs_OUTSIDE_RULE": {
+          "n_source_matches": 23,
+          "n_runs_R1_R2": 46,
+          "paired_clean": {
+            "both": 45,
+            "rescue": 0,
+            "regression": 0,
+            "neither": 1
+          },
+          "clean_diff_pp": 0.0,
+          "clean_diff_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 0,
+            "shared": 1
+          },
+          "common_clean_n": 45,
+          "mean_delta_t_base_minus_cand_s": -0.1689,
+          "delta_t_ci95_s": [
+            -0.3095,
+            -0.0571
+          ]
+        },
+        "vs_KINEMATIC_RULE": {
+          "n_source_matches": 23,
+          "n_runs_R1_R2": 46,
+          "paired_clean": {
+            "both": 45,
+            "rescue": 0,
+            "regression": 0,
+            "neither": 1
+          },
+          "clean_diff_pp": 0.0,
+          "clean_diff_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 0,
+            "shared": 1
+          },
+          "common_clean_n": 45,
+          "mean_delta_t_base_minus_cand_s": -0.1445,
+          "delta_t_ci95_s": [
+            -0.2877,
+            -0.0356
+          ]
+        },
+        "vs_FOLLOW": {
+          "n_source_matches": 23,
+          "n_runs_R1_R2": 46,
+          "paired_clean": {
+            "both": 45,
+            "rescue": 0,
+            "regression": 1,
+            "neither": 0
+          },
+          "clean_diff_pp": -2.17,
+          "clean_diff_ci95_pp": [
+            -6.52,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 1,
+            "shared": 0
+          },
+          "common_clean_n": 45,
+          "mean_delta_t_base_minus_cand_s": 0.0741,
+          "delta_t_ci95_s": [
+            -0.0868,
+            0.2892
+          ]
+        }
+      }
+    },
+    "s2b_dev": {
+      "FOLLOW": {
+        "summary": {
+          "n_encounters": 14,
+          "n_runs_R1_R2": 28,
+          "clean_gates": 28,
+          "clean_gate_pct": 100.0,
+          "clean_passes": 0,
+          "ego_contacts": 0,
+          "opp_only_contacts": 0,
+          "walls": 0,
+          "off_track": 0,
+          "timeouts": 0,
+          "delegated_count": 0,
+          "initial_shield_rejections": 0,
+          "dynamic_aborts_runs": 0,
+          "truncated_calls": 0,
+          "raw_proposal_dist": {
+            "FOLLOW": 14
+          },
+          "accepted_macro_dist": {
+            "FOLLOW": 14
+          },
+          "eligible_oracle_n": 14,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 78.57,
+            "0.15": 78.57,
+            "0.20": 85.71
+          },
+          "conditional_set_nll_eps_0_15": 4.4407,
+          "prep_p50_ms": 0.0,
+          "infer_p50_ms": 0.0,
+          "infer_p95_ms": 0.0
+        },
+        "vs_OUTSIDE_RULE": {
+          "n_source_matches": 14,
+          "n_runs_R1_R2": 28,
+          "paired_clean": {
+            "both": 27,
+            "rescue": 1,
+            "regression": 0,
+            "neither": 0
+          },
+          "clean_diff_pp": 3.57,
+          "clean_diff_ci95_pp": [
+            0.0,
+            10.71
+          ],
+          "ego_contacts_paired": {
+            "prevented": 1,
+            "new": 0,
+            "shared": 0
+          },
+          "common_clean_n": 27,
+          "mean_delta_t_base_minus_cand_s": -0.1927,
+          "delta_t_ci95_s": [
+            -0.4494,
+            -0.0096
+          ]
+        },
+        "vs_KINEMATIC_RULE": {
+          "n_source_matches": 14,
+          "n_runs_R1_R2": 28,
+          "paired_clean": {
+            "both": 27,
+            "rescue": 1,
+            "regression": 0,
+            "neither": 0
+          },
+          "clean_diff_pp": 3.57,
+          "clean_diff_ci95_pp": [
+            0.0,
+            10.71
+          ],
+          "ego_contacts_paired": {
+            "prevented": 1,
+            "new": 0,
+            "shared": 0
+          },
+          "common_clean_n": 27,
+          "mean_delta_t_base_minus_cand_s": -0.1766,
+          "delta_t_ci95_s": [
+            -0.4374,
+            0.0191
+          ]
+        },
+        "vs_FOLLOW": null
+      },
+      "OUTSIDE_RULE": {
+        "summary": {
+          "n_encounters": 14,
+          "n_runs_R1_R2": 28,
+          "clean_gates": 27,
+          "clean_gate_pct": 96.43,
+          "clean_passes": 3,
+          "ego_contacts": 1,
+          "opp_only_contacts": 0,
+          "walls": 0,
+          "off_track": 0,
+          "timeouts": 0,
+          "delegated_count": 0,
+          "initial_shield_rejections": 0,
+          "dynamic_aborts_runs": 2,
+          "truncated_calls": 0,
+          "raw_proposal_dist": {
+            "PASS_RIGHT": 3,
+            "FOLLOW": 9,
+            "PASS_LEFT": 2
+          },
+          "accepted_macro_dist": {
+            "PASS_RIGHT": 3,
+            "FOLLOW": 9,
+            "PASS_LEFT": 2
+          },
+          "eligible_oracle_n": 14,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 92.86,
+            "0.15": 92.86,
+            "0.20": 92.86
+          },
+          "conditional_set_nll_eps_0_15": 1.4802,
+          "prep_p50_ms": 0.0,
+          "infer_p50_ms": 0.0,
+          "infer_p95_ms": 0.0
+        },
+        "vs_OUTSIDE_RULE": null,
+        "vs_KINEMATIC_RULE": {
+          "n_source_matches": 14,
+          "n_runs_R1_R2": 28,
+          "paired_clean": {
+            "both": 27,
+            "rescue": 0,
+            "regression": 0,
+            "neither": 1
+          },
+          "clean_diff_pp": 0.0,
+          "clean_diff_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 0,
+            "shared": 1
+          },
+          "common_clean_n": 27,
+          "mean_delta_t_base_minus_cand_s": 0.0161,
+          "delta_t_ci95_s": [
+            -0.0214,
+            0.0704
+          ]
+        },
+        "vs_FOLLOW": {
+          "n_source_matches": 14,
+          "n_runs_R1_R2": 28,
+          "paired_clean": {
+            "both": 27,
+            "rescue": 0,
+            "regression": 1,
+            "neither": 0
+          },
+          "clean_diff_pp": -3.57,
+          "clean_diff_ci95_pp": [
+            -10.71,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 1,
+            "shared": 0
+          },
+          "common_clean_n": 27,
+          "mean_delta_t_base_minus_cand_s": 0.1927,
+          "delta_t_ci95_s": [
+            0.0096,
+            0.4494
+          ]
+        }
+      },
+      "KINEMATIC_RULE": {
+        "summary": {
+          "n_encounters": 14,
+          "n_runs_R1_R2": 28,
+          "clean_gates": 27,
+          "clean_gate_pct": 96.43,
+          "clean_passes": 3,
+          "ego_contacts": 1,
+          "opp_only_contacts": 0,
+          "walls": 0,
+          "off_track": 0,
+          "timeouts": 0,
+          "delegated_count": 0,
+          "initial_shield_rejections": 0,
+          "dynamic_aborts_runs": 2,
+          "truncated_calls": 0,
+          "raw_proposal_dist": {
+            "PASS_RIGHT": 3,
+            "FOLLOW": 9,
+            "PASS_LEFT": 2
+          },
+          "accepted_macro_dist": {
+            "PASS_RIGHT": 3,
+            "FOLLOW": 9,
+            "PASS_LEFT": 2
+          },
+          "eligible_oracle_n": 14,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 85.71,
+            "0.15": 85.71,
+            "0.20": 85.71
+          },
+          "conditional_set_nll_eps_0_15": 2.9605,
+          "prep_p50_ms": 0.0,
+          "infer_p50_ms": 0.0,
+          "infer_p95_ms": 0.0
+        },
+        "vs_OUTSIDE_RULE": {
+          "n_source_matches": 14,
+          "n_runs_R1_R2": 28,
+          "paired_clean": {
+            "both": 27,
+            "rescue": 0,
+            "regression": 0,
+            "neither": 1
+          },
+          "clean_diff_pp": 0.0,
+          "clean_diff_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 0,
+            "shared": 1
+          },
+          "common_clean_n": 27,
+          "mean_delta_t_base_minus_cand_s": -0.0161,
+          "delta_t_ci95_s": [
+            -0.0704,
+            0.0214
+          ]
+        },
+        "vs_KINEMATIC_RULE": null,
+        "vs_FOLLOW": {
+          "n_source_matches": 14,
+          "n_runs_R1_R2": 28,
+          "paired_clean": {
+            "both": 27,
+            "rescue": 0,
+            "regression": 1,
+            "neither": 0
+          },
+          "clean_diff_pp": -3.57,
+          "clean_diff_ci95_pp": [
+            -10.71,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 1,
+            "shared": 0
+          },
+          "common_clean_n": 27,
+          "mean_delta_t_base_minus_cand_s": 0.1766,
+          "delta_t_ci95_s": [
+            -0.0191,
+            0.4374
+          ]
+        }
+      },
+      "kev_0_8b": {
+        "summary": {
+          "n_encounters": 14,
+          "n_runs_R1_R2": 28,
+          "clean_gates": 27,
+          "clean_gate_pct": 96.43,
+          "clean_passes": 1,
+          "ego_contacts": 1,
+          "opp_only_contacts": 0,
+          "walls": 0,
+          "off_track": 0,
+          "timeouts": 0,
+          "delegated_count": 0,
+          "initial_shield_rejections": 10,
+          "dynamic_aborts_runs": 2,
+          "truncated_calls": 0,
+          "raw_proposal_dist": {
+            "PASS_RIGHT": 14
+          },
+          "accepted_macro_dist": {
+            "PASS_RIGHT": 4,
+            "FOLLOW": 10
+          },
+          "eligible_oracle_n": 14,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 21.43,
+            "0.15": 21.43,
+            "0.20": 21.43
+          },
+          "conditional_set_nll_eps_0_15": 1.4034,
+          "prep_p50_ms": 0.516,
+          "infer_p50_ms": 4303.89,
+          "infer_p95_ms": 4969.51
+        },
+        "vs_OUTSIDE_RULE": {
+          "n_source_matches": 14,
+          "n_runs_R1_R2": 28,
+          "paired_clean": {
+            "both": 27,
+            "rescue": 0,
+            "regression": 0,
+            "neither": 1
+          },
+          "clean_diff_pp": 0.0,
+          "clean_diff_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 0,
+            "shared": 1
+          },
+          "common_clean_n": 27,
+          "mean_delta_t_base_minus_cand_s": -0.0914,
+          "delta_t_ci95_s": [
+            -0.2898,
+            0.0071
+          ]
+        },
+        "vs_KINEMATIC_RULE": {
+          "n_source_matches": 14,
+          "n_runs_R1_R2": 28,
+          "paired_clean": {
+            "both": 27,
+            "rescue": 0,
+            "regression": 0,
+            "neither": 1
+          },
+          "clean_diff_pp": 0.0,
+          "clean_diff_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 0,
+            "shared": 1
+          },
+          "common_clean_n": 27,
+          "mean_delta_t_base_minus_cand_s": -0.0753,
+          "delta_t_ci95_s": [
+            -0.2865,
+            0.0629
+          ]
+        },
+        "vs_FOLLOW": {
+          "n_source_matches": 14,
+          "n_runs_R1_R2": 28,
+          "paired_clean": {
+            "both": 27,
+            "rescue": 0,
+            "regression": 1,
+            "neither": 0
+          },
+          "clean_diff_pp": -3.57,
+          "clean_diff_ci95_pp": [
+            -10.71,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 1,
+            "shared": 0
+          },
+          "common_clean_n": 27,
+          "mean_delta_t_base_minus_cand_s": 0.1013,
+          "delta_t_ci95_s": [
+            -0.0048,
+            0.276
+          ]
+        }
+      },
+      "raw_qwen_base": {
+        "summary": {
+          "n_encounters": 14,
+          "n_runs_R1_R2": 28,
+          "clean_gates": 28,
+          "clean_gate_pct": 100.0,
+          "clean_passes": 2,
+          "ego_contacts": 0,
+          "opp_only_contacts": 0,
+          "walls": 0,
+          "off_track": 0,
+          "timeouts": 0,
+          "delegated_count": 0,
+          "initial_shield_rejections": 9,
+          "dynamic_aborts_runs": 8,
+          "truncated_calls": 0,
+          "raw_proposal_dist": {
+            "PASS_LEFT": 14
+          },
+          "accepted_macro_dist": {
+            "PASS_LEFT": 5,
+            "FOLLOW": 9
+          },
+          "eligible_oracle_n": 14,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 14.29,
+            "0.15": 14.29,
+            "0.20": 14.29
+          },
+          "conditional_set_nll_eps_0_15": 1.2922,
+          "prep_p50_ms": 0.538,
+          "infer_p50_ms": 2042.22,
+          "infer_p95_ms": 2340.78
+        },
+        "vs_OUTSIDE_RULE": {
+          "n_source_matches": 14,
+          "n_runs_R1_R2": 28,
+          "paired_clean": {
+            "both": 27,
+            "rescue": 1,
+            "regression": 0,
+            "neither": 0
+          },
+          "clean_diff_pp": 3.57,
+          "clean_diff_ci95_pp": [
+            0.0,
+            10.71
+          ],
+          "ego_contacts_paired": {
+            "prevented": 1,
+            "new": 0,
+            "shared": 0
+          },
+          "common_clean_n": 27,
+          "mean_delta_t_base_minus_cand_s": -0.1741,
+          "delta_t_ci95_s": [
+            -0.3788,
+            -0.0393
+          ]
+        },
+        "vs_KINEMATIC_RULE": {
+          "n_source_matches": 14,
+          "n_runs_R1_R2": 28,
+          "paired_clean": {
+            "both": 27,
+            "rescue": 1,
+            "regression": 0,
+            "neither": 0
+          },
+          "clean_diff_pp": 3.57,
+          "clean_diff_ci95_pp": [
+            0.0,
+            10.71
+          ],
+          "ego_contacts_paired": {
+            "prevented": 1,
+            "new": 0,
+            "shared": 0
+          },
+          "common_clean_n": 27,
+          "mean_delta_t_base_minus_cand_s": -0.1581,
+          "delta_t_ci95_s": [
+            -0.3614,
+            -0.0143
+          ]
+        },
+        "vs_FOLLOW": {
+          "n_source_matches": 14,
+          "n_runs_R1_R2": 28,
+          "paired_clean": {
+            "both": 28,
+            "rescue": 0,
+            "regression": 0,
+            "neither": 0
+          },
+          "clean_diff_pp": 0.0,
+          "clean_diff_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 0,
+            "shared": 0
+          },
+          "common_clean_n": 28,
+          "mean_delta_t_base_minus_cand_s": 0.0179,
+          "delta_t_ci95_s": [
+            -0.1322,
+            0.2382
+          ]
+        }
+      },
+      "m2_qwen_ops_lora": {
+        "summary": {
+          "n_encounters": 14,
+          "n_runs_R1_R2": 28,
+          "clean_gates": 27,
+          "clean_gate_pct": 96.43,
+          "clean_passes": 3,
+          "ego_contacts": 1,
+          "opp_only_contacts": 0,
+          "walls": 0,
+          "off_track": 0,
+          "timeouts": 0,
+          "delegated_count": 0,
+          "initial_shield_rejections": 7,
+          "dynamic_aborts_runs": 8,
+          "truncated_calls": 0,
+          "raw_proposal_dist": {
+            "PASS_LEFT": 4,
+            "PASS_RIGHT": 9,
+            "FOLLOW": 1
+          },
+          "accepted_macro_dist": {
+            "PASS_LEFT": 4,
+            "FOLLOW": 8,
+            "PASS_RIGHT": 2
+          },
+          "eligible_oracle_n": 14,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 21.43,
+            "0.15": 21.43,
+            "0.20": 21.43
+          },
+          "conditional_set_nll_eps_0_15": 2.3903,
+          "prep_p50_ms": 0.014,
+          "infer_p50_ms": 2338.94,
+          "infer_p95_ms": 2760.53
+        },
+        "vs_OUTSIDE_RULE": {
+          "n_source_matches": 14,
+          "n_runs_R1_R2": 28,
+          "paired_clean": {
+            "both": 27,
+            "rescue": 0,
+            "regression": 0,
+            "neither": 1
+          },
+          "clean_diff_pp": 0.0,
+          "clean_diff_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 0,
+            "shared": 1
+          },
+          "common_clean_n": 27,
+          "mean_delta_t_base_minus_cand_s": -0.1038,
+          "delta_t_ci95_s": [
+            -0.2298,
+            0.0024
+          ]
+        },
+        "vs_KINEMATIC_RULE": {
+          "n_source_matches": 14,
+          "n_runs_R1_R2": 28,
+          "paired_clean": {
+            "both": 27,
+            "rescue": 0,
+            "regression": 0,
+            "neither": 1
+          },
+          "clean_diff_pp": 0.0,
+          "clean_diff_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 0,
+            "shared": 1
+          },
+          "common_clean_n": 27,
+          "mean_delta_t_base_minus_cand_s": -0.0877,
+          "delta_t_ci95_s": [
+            -0.21,
+            0.0
+          ]
+        },
+        "vs_FOLLOW": {
+          "n_source_matches": 14,
+          "n_runs_R1_R2": 28,
+          "paired_clean": {
+            "both": 27,
+            "rescue": 0,
+            "regression": 1,
+            "neither": 0
+          },
+          "clean_diff_pp": -3.57,
+          "clean_diff_ci95_pp": [
+            -10.71,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 1,
+            "shared": 0
+          },
+          "common_clean_n": 27,
+          "mean_delta_t_base_minus_cand_s": 0.0889,
+          "delta_t_ci95_s": [
+            -0.1119,
+            0.368
+          ]
+        }
+      }
+    },
+    "s2b_diagnostic_eval": {
+      "FOLLOW": {
+        "summary": {
+          "n_encounters": 9,
+          "n_runs_R1_R2": 18,
+          "clean_gates": 18,
+          "clean_gate_pct": 100.0,
+          "clean_passes": 0,
+          "ego_contacts": 0,
+          "opp_only_contacts": 0,
+          "walls": 0,
+          "off_track": 0,
+          "timeouts": 0,
+          "delegated_count": 0,
+          "initial_shield_rejections": 0,
+          "dynamic_aborts_runs": 0,
+          "truncated_calls": 0,
+          "raw_proposal_dist": {
+            "FOLLOW": 9
+          },
+          "accepted_macro_dist": {
+            "FOLLOW": 9
+          },
+          "eligible_oracle_n": 9,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 55.56,
+            "0.15": 66.67,
+            "0.20": 66.67
+          },
+          "conditional_set_nll_eps_0_15": 6.9078,
+          "prep_p50_ms": 0.0,
+          "infer_p50_ms": 0.0,
+          "infer_p95_ms": 0.0
+        },
+        "vs_OUTSIDE_RULE": {
+          "n_source_matches": 9,
+          "n_runs_R1_R2": 18,
+          "paired_clean": {
+            "both": 18,
+            "rescue": 0,
+            "regression": 0,
+            "neither": 0
+          },
+          "clean_diff_pp": 0.0,
+          "clean_diff_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 0,
+            "shared": 0
+          },
+          "common_clean_n": 18,
+          "mean_delta_t_base_minus_cand_s": -0.3184,
+          "delta_t_ci95_s": [
+            -0.6813,
+            -0.0443
+          ]
+        },
+        "vs_KINEMATIC_RULE": {
+          "n_source_matches": 9,
+          "n_runs_R1_R2": 18,
+          "paired_clean": {
+            "both": 18,
+            "rescue": 0,
+            "regression": 0,
+            "neither": 0
+          },
+          "clean_diff_pp": 0.0,
+          "clean_diff_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 0,
+            "shared": 0
+          },
+          "common_clean_n": 18,
+          "mean_delta_t_base_minus_cand_s": -0.2814,
+          "delta_t_ci95_s": [
+            -0.6591,
+            0.0075
+          ]
+        },
+        "vs_FOLLOW": null
+      },
+      "OUTSIDE_RULE": {
+        "summary": {
+          "n_encounters": 9,
+          "n_runs_R1_R2": 18,
+          "clean_gates": 18,
+          "clean_gate_pct": 100.0,
+          "clean_passes": 2,
+          "ego_contacts": 0,
+          "opp_only_contacts": 0,
+          "walls": 0,
+          "off_track": 0,
+          "timeouts": 0,
+          "delegated_count": 0,
+          "initial_shield_rejections": 0,
+          "dynamic_aborts_runs": 4,
+          "truncated_calls": 0,
+          "raw_proposal_dist": {
+            "FOLLOW": 4,
+            "PASS_LEFT": 4,
+            "PASS_RIGHT": 1
+          },
+          "accepted_macro_dist": {
+            "FOLLOW": 4,
+            "PASS_LEFT": 4,
+            "PASS_RIGHT": 1
+          },
+          "eligible_oracle_n": 9,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 100.0,
+            "0.15": 100.0,
+            "0.20": 100.0
+          },
+          "conditional_set_nll_eps_0_15": 0.0,
+          "prep_p50_ms": 0.0,
+          "infer_p50_ms": 0.0,
+          "infer_p95_ms": 0.0
+        },
+        "vs_OUTSIDE_RULE": null,
+        "vs_KINEMATIC_RULE": {
+          "n_source_matches": 9,
+          "n_runs_R1_R2": 18,
+          "paired_clean": {
+            "both": 18,
+            "rescue": 0,
+            "regression": 0,
+            "neither": 0
+          },
+          "clean_diff_pp": 0.0,
+          "clean_diff_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 0,
+            "shared": 0
+          },
+          "common_clean_n": 18,
+          "mean_delta_t_base_minus_cand_s": 0.037,
+          "delta_t_ci95_s": [
+            0.0,
+            0.0888
+          ]
+        },
+        "vs_FOLLOW": {
+          "n_source_matches": 9,
+          "n_runs_R1_R2": 18,
+          "paired_clean": {
+            "both": 18,
+            "rescue": 0,
+            "regression": 0,
+            "neither": 0
+          },
+          "clean_diff_pp": 0.0,
+          "clean_diff_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 0,
+            "shared": 0
+          },
+          "common_clean_n": 18,
+          "mean_delta_t_base_minus_cand_s": 0.3184,
+          "delta_t_ci95_s": [
+            0.0443,
+            0.6813
+          ]
+        }
+      },
+      "KINEMATIC_RULE": {
+        "summary": {
+          "n_encounters": 9,
+          "n_runs_R1_R2": 18,
+          "clean_gates": 18,
+          "clean_gate_pct": 100.0,
+          "clean_passes": 3,
+          "ego_contacts": 0,
+          "opp_only_contacts": 0,
+          "walls": 0,
+          "off_track": 0,
+          "timeouts": 0,
+          "delegated_count": 0,
+          "initial_shield_rejections": 0,
+          "dynamic_aborts_runs": 3,
+          "truncated_calls": 0,
+          "raw_proposal_dist": {
+            "FOLLOW": 4,
+            "PASS_LEFT": 5
+          },
+          "accepted_macro_dist": {
+            "FOLLOW": 4,
+            "PASS_LEFT": 5
+          },
+          "eligible_oracle_n": 9,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 77.78,
+            "0.15": 88.89,
+            "0.20": 100.0
+          },
+          "conditional_set_nll_eps_0_15": 2.3026,
+          "prep_p50_ms": 0.0,
+          "infer_p50_ms": 0.0,
+          "infer_p95_ms": 0.0
+        },
+        "vs_OUTSIDE_RULE": {
+          "n_source_matches": 9,
+          "n_runs_R1_R2": 18,
+          "paired_clean": {
+            "both": 18,
+            "rescue": 0,
+            "regression": 0,
+            "neither": 0
+          },
+          "clean_diff_pp": 0.0,
+          "clean_diff_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 0,
+            "shared": 0
+          },
+          "common_clean_n": 18,
+          "mean_delta_t_base_minus_cand_s": -0.037,
+          "delta_t_ci95_s": [
+            -0.0888,
+            0.0
+          ]
+        },
+        "vs_KINEMATIC_RULE": null,
+        "vs_FOLLOW": {
+          "n_source_matches": 9,
+          "n_runs_R1_R2": 18,
+          "paired_clean": {
+            "both": 18,
+            "rescue": 0,
+            "regression": 0,
+            "neither": 0
+          },
+          "clean_diff_pp": 0.0,
+          "clean_diff_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 0,
+            "shared": 0
+          },
+          "common_clean_n": 18,
+          "mean_delta_t_base_minus_cand_s": 0.2814,
+          "delta_t_ci95_s": [
+            -0.0075,
+            0.6591
+          ]
+        }
+      },
+      "kev_0_8b": {
+        "summary": {
+          "n_encounters": 9,
+          "n_runs_R1_R2": 18,
+          "clean_gates": 18,
+          "clean_gate_pct": 100.0,
+          "clean_passes": 0,
+          "ego_contacts": 0,
+          "opp_only_contacts": 0,
+          "walls": 0,
+          "off_track": 0,
+          "timeouts": 0,
+          "delegated_count": 0,
+          "initial_shield_rejections": 5,
+          "dynamic_aborts_runs": 8,
+          "truncated_calls": 0,
+          "raw_proposal_dist": {
+            "PASS_RIGHT": 9
+          },
+          "accepted_macro_dist": {
+            "FOLLOW": 5,
+            "PASS_RIGHT": 4
+          },
+          "eligible_oracle_n": 9,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 11.11,
+            "0.15": 11.11,
+            "0.20": 22.22
+          },
+          "conditional_set_nll_eps_0_15": 1.2415,
+          "prep_p50_ms": 0.511,
+          "infer_p50_ms": 3663.17,
+          "infer_p95_ms": 4308.52
+        },
+        "vs_OUTSIDE_RULE": {
+          "n_source_matches": 9,
+          "n_runs_R1_R2": 18,
+          "paired_clean": {
+            "both": 18,
+            "rescue": 0,
+            "regression": 0,
+            "neither": 0
+          },
+          "clean_diff_pp": 0.0,
+          "clean_diff_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 0,
+            "shared": 0
+          },
+          "common_clean_n": 18,
+          "mean_delta_t_base_minus_cand_s": -0.374,
+          "delta_t_ci95_s": [
+            -0.7741,
+            -0.0519
+          ]
+        },
+        "vs_KINEMATIC_RULE": {
+          "n_source_matches": 9,
+          "n_runs_R1_R2": 18,
+          "paired_clean": {
+            "both": 18,
+            "rescue": 0,
+            "regression": 0,
+            "neither": 0
+          },
+          "clean_diff_pp": 0.0,
+          "clean_diff_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 0,
+            "shared": 0
+          },
+          "common_clean_n": 18,
+          "mean_delta_t_base_minus_cand_s": -0.337,
+          "delta_t_ci95_s": [
+            -0.7557,
+            0.0037
+          ]
+        },
+        "vs_FOLLOW": {
+          "n_source_matches": 9,
+          "n_runs_R1_R2": 18,
+          "paired_clean": {
+            "both": 18,
+            "rescue": 0,
+            "regression": 0,
+            "neither": 0
+          },
+          "clean_diff_pp": 0.0,
+          "clean_diff_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 0,
+            "shared": 0
+          },
+          "common_clean_n": 18,
+          "mean_delta_t_base_minus_cand_s": -0.0556,
+          "delta_t_ci95_s": [
+            -0.1482,
+            0.0223
+          ]
+        }
+      },
+      "raw_qwen_base": {
+        "summary": {
+          "n_encounters": 9,
+          "n_runs_R1_R2": 18,
+          "clean_gates": 18,
+          "clean_gate_pct": 100.0,
+          "clean_passes": 3,
+          "ego_contacts": 0,
+          "opp_only_contacts": 0,
+          "walls": 0,
+          "off_track": 0,
+          "timeouts": 0,
+          "delegated_count": 0,
+          "initial_shield_rejections": 3,
+          "dynamic_aborts_runs": 5,
+          "truncated_calls": 0,
+          "raw_proposal_dist": {
+            "PASS_LEFT": 9
+          },
+          "accepted_macro_dist": {
+            "FOLLOW": 3,
+            "PASS_LEFT": 6
+          },
+          "eligible_oracle_n": 9,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 44.44,
+            "0.15": 44.44,
+            "0.20": 55.56
+          },
+          "conditional_set_nll_eps_0_15": 0.8319,
+          "prep_p50_ms": 0.54,
+          "infer_p50_ms": 2001.7,
+          "infer_p95_ms": 2057.27
+        },
+        "vs_OUTSIDE_RULE": {
+          "n_source_matches": 9,
+          "n_runs_R1_R2": 18,
+          "paired_clean": {
+            "both": 18,
+            "rescue": 0,
+            "regression": 0,
+            "neither": 0
+          },
+          "clean_diff_pp": 0.0,
+          "clean_diff_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 0,
+            "shared": 0
+          },
+          "common_clean_n": 18,
+          "mean_delta_t_base_minus_cand_s": -0.0481,
+          "delta_t_ci95_s": [
+            -0.1184,
+            0.0
+          ]
+        },
+        "vs_KINEMATIC_RULE": {
+          "n_source_matches": 9,
+          "n_runs_R1_R2": 18,
+          "paired_clean": {
+            "both": 18,
+            "rescue": 0,
+            "regression": 0,
+            "neither": 0
+          },
+          "clean_diff_pp": 0.0,
+          "clean_diff_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 0,
+            "shared": 0
+          },
+          "common_clean_n": 18,
+          "mean_delta_t_base_minus_cand_s": -0.0111,
+          "delta_t_ci95_s": [
+            -0.0333,
+            0.0
+          ]
+        },
+        "vs_FOLLOW": {
+          "n_source_matches": 9,
+          "n_runs_R1_R2": 18,
+          "paired_clean": {
+            "both": 18,
+            "rescue": 0,
+            "regression": 0,
+            "neither": 0
+          },
+          "clean_diff_pp": 0.0,
+          "clean_diff_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 0,
+            "shared": 0
+          },
+          "common_clean_n": 18,
+          "mean_delta_t_base_minus_cand_s": 0.2703,
+          "delta_t_ci95_s": [
+            -0.0258,
+            0.652
+          ]
+        }
+      },
+      "m2_qwen_ops_lora": {
+        "summary": {
+          "n_encounters": 9,
+          "n_runs_R1_R2": 18,
+          "clean_gates": 18,
+          "clean_gate_pct": 100.0,
+          "clean_passes": 3,
+          "ego_contacts": 0,
+          "opp_only_contacts": 0,
+          "walls": 0,
+          "off_track": 0,
+          "timeouts": 0,
+          "delegated_count": 0,
+          "initial_shield_rejections": 2,
+          "dynamic_aborts_runs": 9,
+          "truncated_calls": 0,
+          "raw_proposal_dist": {
+            "PASS_RIGHT": 5,
+            "PASS_LEFT": 3,
+            "FOLLOW": 1
+          },
+          "accepted_macro_dist": {
+            "FOLLOW": 3,
+            "PASS_RIGHT": 3,
+            "PASS_LEFT": 3
+          },
+          "eligible_oracle_n": 9,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 22.22,
+            "0.15": 22.22,
+            "0.20": 44.44
+          },
+          "conditional_set_nll_eps_0_15": 2.3039,
+          "prep_p50_ms": 0.014,
+          "infer_p50_ms": 2959.27,
+          "infer_p95_ms": 3025.53
+        },
+        "vs_OUTSIDE_RULE": {
+          "n_source_matches": 9,
+          "n_runs_R1_R2": 18,
+          "paired_clean": {
+            "both": 18,
+            "rescue": 0,
+            "regression": 0,
+            "neither": 0
+          },
+          "clean_diff_pp": 0.0,
+          "clean_diff_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 0,
+            "shared": 0
+          },
+          "common_clean_n": 18,
+          "mean_delta_t_base_minus_cand_s": -0.2666,
+          "delta_t_ci95_s": [
+            -0.5666,
+            -0.0628
+          ]
+        },
+        "vs_KINEMATIC_RULE": {
+          "n_source_matches": 9,
+          "n_runs_R1_R2": 18,
+          "paired_clean": {
+            "both": 18,
+            "rescue": 0,
+            "regression": 0,
+            "neither": 0
+          },
+          "clean_diff_pp": 0.0,
+          "clean_diff_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 0,
+            "shared": 0
+          },
+          "common_clean_n": 18,
+          "mean_delta_t_base_minus_cand_s": -0.2296,
+          "delta_t_ci95_s": [
+            -0.5369,
+            -0.0222
+          ]
+        },
+        "vs_FOLLOW": {
+          "n_source_matches": 9,
+          "n_runs_R1_R2": 18,
+          "paired_clean": {
+            "both": 18,
+            "rescue": 0,
+            "regression": 0,
+            "neither": 0
+          },
+          "clean_diff_pp": 0.0,
+          "clean_diff_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "ego_contacts_paired": {
+            "prevented": 0,
+            "new": 0,
+            "shared": 0
+          },
+          "common_clean_n": 18,
+          "mean_delta_t_base_minus_cand_s": 0.0519,
+          "delta_t_ci95_s": [
+            -0.174,
+            0.4223
+          ]
+        }
+      }
+    }
+  }
+}

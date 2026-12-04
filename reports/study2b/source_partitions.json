@@ -1,0 +1,742 @@
+{
+  "kind": "study2b_source_partitions_v1",
+  "scope_note": "Exploratory partitions derived from the 75 existing dev/val matches (18+32+25). Excluded: 8 reserved and 43 sealed matches consumed by agx_v26_overtake.",
+  "total_sources": 75,
+  "duplicate_race_groups_found": 0,
+  "duplicates": {},
+  "counts": {
+    "s2b_train": 36,
+    "s2b_dev": 18,
+    "s2b_cal": 9,
+    "s2b_diagnostic_eval": 12
+  },
+  "cell_counts": {
+    "s2b_train": {
+      "parkland:damp_var": 8,
+      "parkland:wet_sat": 3,
+      "crossover:damp_var": 8,
+      "crossover:dry": 2,
+      "highland:damp_var": 7,
+      "crossover:wet_sat": 3,
+      "highland:dry": 2,
+      "highland:wet_sat": 2,
+      "parkland:dry": 1
+    },
+    "s2b_dev": {
+      "crossover:wet_sat": 2,
+      "highland:damp_var": 3,
+      "highland:wet_sat": 2,
+      "parkland:damp_var": 3,
+      "highland:dry": 1,
+      "parkland:wet_sat": 2,
+      "crossover:dry": 1,
+      "parkland:dry": 1,
+      "crossover:damp_var": 3
+    },
+    "s2b_cal": {
+      "crossover:wet_sat": 1,
+      "highland:damp_var": 2,
+      "highland:wet_sat": 1,
+      "parkland:damp_var": 2,
+      "crossover:damp_var": 2,
+      "parkland:wet_sat": 1
+    },
+    "s2b_diagnostic_eval": {
+      "highland:wet_sat": 1,
+      "parkland:damp_var": 2,
+      "highland:damp_var": 3,
+      "crossover:dry": 1,
+      "parkland:dry": 1,
+      "parkland:wet_sat": 1,
+      "crossover:wet_sat": 1,
+      "crossover:damp_var": 2
+    }
+  },
+  "partitions": {
+    "s2b_train": [
+      "00a5e95a-3358-48d8-933d-e91d38c5ef3e",
+      "05783377-a000-42ec-87b0-d8060c7ab349",
+      "12a0f6d2-3d27-4faa-82e7-728daa940e98",
+      "1450378b-df4d-4365-b84f-9d9ebe8d97b3",
+      "169b80a2-c341-4be8-8b5b-5efe772fa05c",
+      "26f808a0-1430-48ea-9c60-8fc7989ceb47",
+      "2b530b8f-6214-46df-bb89-1af6340a5179",
+      "33401dfe-a473-489d-9d86-f00c52abd45f",
+      "339028cc-9810-49c3-ba60-082bec6a0c5b",
+      "36b35101-b02a-41fb-9926-0ad751a67cfc",
+      "37de6b35-eb5e-48c7-ac69-7558abe85e29",
+      "386b3c34-b17d-417f-bd95-cc109f776672",
+      "3b91edb9-165a-4d20-b71e-11c384170923",
+      "3e6fd13b-fd33-491f-b35c-6f4ed710015b",
+      "4280cef7-d2b8-4134-bbd4-5f261b0e8d4b",
+      "5c3ea14a-f164-46c0-8789-99ebce3de16d",
+      "5e36e96a-157f-4849-8fcd-78697a0e876b",
+      "654947f4-facf-41ca-935c-dbaa4173e15c",
+      "8a04a0d6-ff33-4db1-b9dd-cebd48f8f228",
+      "8bc68910-45ce-4db8-974c-e8ddb2cd28db",
+      "8f9ed71c-ad25-4cab-ba72-ce275ac3509f",
+      "a0aaa974-aed5-4991-a793-6c3ea50a6257",
+      "a9f661f6-9acd-4cfa-9bed-ed1d22ee80bd",
+      "ad3aad2a-2883-416e-912a-0b0bf35c2194",
+      "aec15914-fe13-4842-8baf-370ed6087f6f",
+      "aee8609f-202d-40c0-9dba-9eed56d7d1b9",
+      "b0dbf1c0-b6e6-4d0e-9410-dead938d8309",
+      "b15c2353-1d0e-47c5-90df-12f7c2ca4265",
+      "b332b244-c9d3-45d8-aa28-e3ad4eb2a1db",
+      "c0a420ce-3661-4040-9b0e-256ed1a14afc",
+      "c52a5772-9c89-4691-8d8b-bdf0c8192589",
+      "d02b0d52-2e7f-42ec-9b04-2b428a27506c",
+      "d92f84f1-77f8-4cd1-be31-01754d01bc7a",
+      "dea0d28a-2def-465d-8656-eb0181aec848",
+      "eb8a61f2-889c-4d27-925b-d8e1952788bf",
+      "f50da994-0d98-4041-a203-fac7e4cbff35"
+    ],
+    "s2b_dev": [
+      "0b7bee72-e3d0-47e1-9cd1-dfd954e50f4e",
+      "0f097414-1677-4c7d-9e8c-d417cb876796",
+      "1a98093d-ad9c-437a-b8e5-0c30ede912df",
+      "3546aae1-e3a7-409f-b96f-9846ba79b732",
+      "39148f4e-8aa0-41d6-8c80-95c86c2f1b7c",
+      "49be8a6a-d996-4091-b3bc-d5308cc8d439",
+      "4ebb80c8-5108-4e65-8e81-beed3621a99a",
+      "56fd01d6-65a3-4633-948c-ad8cae94abe9",
+      "64728852-3338-4886-8560-6778900beaad",
+      "7e8e9a25-33ac-4fde-8d00-72816aa9c93d",
+      "7ed0b129-f67d-45aa-8a7c-99ba437e045a",
+      "92b55a98-ba44-425c-8cb2-320dbc8c7b1a",
+      "92c04010-d2c6-45cc-8a31-3fe554749107",
+      "98375d9c-761a-4e49-8a7a-5fd31b1227fa",
+      "bc6d8ac3-51e6-42db-836f-589cb21ef3da",
+      "c6e19f6a-97e6-478c-8082-a89304f3d804",
+      "fcd1581f-3188-4b76-ac48-7353d88db05e",
+      "fe112d0e-5676-4ec7-a088-e5afc647ccef"
+    ],
+    "s2b_cal": [
+      "1d418fa7-d41a-44cd-8aba-4ffdf6ae553b",
+      "2e4b55c4-3f0b-4344-98df-ded872c931cb",
+      "3cea51f3-3140-4074-9870-1c044239ad24",
+      "46346643-de09-478e-a1e3-7b0f8b36a5b1",
+      "4b435db0-1a40-4876-9396-3e230d02d08b",
+      "4f3377d7-797b-4726-88cf-c7d43de1e44f",
+      "9023479a-58f8-4423-a146-3c30c3948259",
+      "ba92e82c-d5d9-4dc7-9c6d-8dd2d8f6bf1f",
+      "e3c7d8c7-1875-405e-a65e-bbc5a2a7b7c9"
+    ],
+    "s2b_diagnostic_eval": [
+      "105ffa73-f696-426b-af88-4b0694c8a52e",
+      "549e131d-ab70-4f72-807b-97edb9c8d7b4",
+      "55c8cf76-4b67-4ac2-9c32-72e1088d553e",
+      "79976f78-d816-418a-a3ae-3d6bf3c40a31",
+      "8034bff7-8311-4c7e-97f5-439cd850299a",
+      "84d0c4ec-64a5-46f2-aef0-e0d1a75cbf32",
+      "90db9d34-18b5-43e2-b339-1427c373b4cf",
+      "9c162488-58e7-49a8-bfd9-7a07b36c6d5c",
+      "b5b45f8e-8459-4a81-94e2-514036dcc5c6",
+      "c321641f-a75c-4835-90c6-a23a0f14f920",
+      "d57cf12e-f57e-4c29-b22f-32130525e07f",
+      "e8b7817a-4b69-4fee-ac72-e603effb35d3"
+    ]
+  },
+  "match_meta": {
+    "00a5e95a-3358-48d8-933d-e91d38c5ef3e": {
+      "match_id": "00a5e95a-3358-48d8-933d-e91d38c5ef3e",
+      "track": "parkland",
+      "regime": "variable",
+      "grip_bucket": "damp_var",
+      "cell": "parkland:damp_var",
+      "signature": "27e295c57e099b48"
+    },
+    "05783377-a000-42ec-87b0-d8060c7ab349": {
+      "match_id": "05783377-a000-42ec-87b0-d8060c7ab349",
+      "track": "parkland",
+      "regime": "wet",
+      "grip_bucket": "wet_sat",
+      "cell": "parkland:wet_sat",
+      "signature": "48efe89861dac59b"
+    },
+    "0b7bee72-e3d0-47e1-9cd1-dfd954e50f4e": {
+      "match_id": "0b7bee72-e3d0-47e1-9cd1-dfd954e50f4e",
+      "track": "crossover",
+      "regime": "wet",
+      "grip_bucket": "wet_sat",
+      "cell": "crossover:wet_sat",
+      "signature": "952d10b9e4cd534d"
+    },
+    "0f097414-1677-4c7d-9e8c-d417cb876796": {
+      "match_id": "0f097414-1677-4c7d-9e8c-d417cb876796",
+      "track": "highland",
+      "regime": "drying",
+      "grip_bucket": "damp_var",
+      "cell": "highland:damp_var",
+      "signature": "1df9cce5efca3042"
+    },
+    "105ffa73-f696-426b-af88-4b0694c8a52e": {
+      "match_id": "105ffa73-f696-426b-af88-4b0694c8a52e",
+      "track": "highland",
+      "regime": "saturated",
+      "grip_bucket": "wet_sat",
+      "cell": "highland:wet_sat",
+      "signature": "78498445e757f91e"
+    },
+    "12a0f6d2-3d27-4faa-82e7-728daa940e98": {
+      "match_id": "12a0f6d2-3d27-4faa-82e7-728daa940e98",
+      "track": "crossover",
+      "regime": "drying",
+      "grip_bucket": "damp_var",
+      "cell": "crossover:damp_var",
+      "signature": "575dfec0ed1a1c51"
+    },
+    "1450378b-df4d-4365-b84f-9d9ebe8d97b3": {
+      "match_id": "1450378b-df4d-4365-b84f-9d9ebe8d97b3",
+      "track": "crossover",
+      "regime": "dry",
+      "grip_bucket": "dry",
+      "cell": "crossover:dry",
+      "signature": "ba0d199d7c9362c7"
+    },
+    "169b80a2-c341-4be8-8b5b-5efe772fa05c": {
+      "match_id": "169b80a2-c341-4be8-8b5b-5efe772fa05c",
+      "track": "parkland",
+      "regime": "damp",
+      "grip_bucket": "damp_var",
+      "cell": "parkland:damp_var",
+      "signature": "ba7240f338b63315"
+    },
+    "1a98093d-ad9c-437a-b8e5-0c30ede912df": {
+      "match_id": "1a98093d-ad9c-437a-b8e5-0c30ede912df",
+      "track": "highland",
+      "regime": "wet",
+      "grip_bucket": "wet_sat",
+      "cell": "highland:wet_sat",
+      "signature": "7d67245e3d771390"
+    },
+    "1d418fa7-d41a-44cd-8aba-4ffdf6ae553b": {
+      "match_id": "1d418fa7-d41a-44cd-8aba-4ffdf6ae553b",
+      "track": "crossover",
+      "regime": "saturated",
+      "grip_bucket": "wet_sat",
+      "cell": "crossover:wet_sat",
+      "signature": "3ce175230f5fad1c"
+    },
+    "26f808a0-1430-48ea-9c60-8fc7989ceb47": {
+      "match_id": "26f808a0-1430-48ea-9c60-8fc7989ceb47",
+      "track": "highland",
+      "regime": "wetting",
+      "grip_bucket": "damp_var",
+      "cell": "highland:damp_var",
+      "signature": "f88a3596ba31df27"
+    },
+    "2b530b8f-6214-46df-bb89-1af6340a5179": {
+      "match_id": "2b530b8f-6214-46df-bb89-1af6340a5179",
+      "track": "crossover",
+      "regime": "damp",
+      "grip_bucket": "damp_var",
+      "cell": "crossover:damp_var",
+      "signature": "2dc935d6c888a0ab"
+    },
+    "2e4b55c4-3f0b-4344-98df-ded872c931cb": {
+      "match_id": "2e4b55c4-3f0b-4344-98df-ded872c931cb",
+      "track": "highland",
+      "regime": "damp",
+      "grip_bucket": "damp_var",
+      "cell": "highland:damp_var",
+      "signature": "4cfb2ee7b1359eea"
+    },
+    "33401dfe-a473-489d-9d86-f00c52abd45f": {
+      "match_id": "33401dfe-a473-489d-9d86-f00c52abd45f",
+      "track": "parkland",
+      "regime": "damp",
+      "grip_bucket": "damp_var",
+      "cell": "parkland:damp_var",
+      "signature": "8780b3575ad15dfc"
+    },
+    "339028cc-9810-49c3-ba60-082bec6a0c5b": {
+      "match_id": "339028cc-9810-49c3-ba60-082bec6a0c5b",
+      "track": "highland",
+      "regime": "variable",
+      "grip_bucket": "damp_var",
+      "cell": "highland:damp_var",
+      "signature": "bf22ee377f1dff19"
+    },
+    "3546aae1-e3a7-409f-b96f-9846ba79b732": {
+      "match_id": "3546aae1-e3a7-409f-b96f-9846ba79b732",
+      "track": "parkland",
+      "regime": "variable",
+      "grip_bucket": "damp_var",
+      "cell": "parkland:damp_var",
+      "signature": "ee74cab3bfe9b779"
+    },
+    "36b35101-b02a-41fb-9926-0ad751a67cfc": {
+      "match_id": "36b35101-b02a-41fb-9926-0ad751a67cfc",
+      "track": "highland",
+      "regime": "wetting",
+      "grip_bucket": "damp_var",
+      "cell": "highland:damp_var",
+      "signature": "e6b2a847a5736bbb"
+    },
+    "37de6b35-eb5e-48c7-ac69-7558abe85e29": {
+      "match_id": "37de6b35-eb5e-48c7-ac69-7558abe85e29",
+      "track": "crossover",
+      "regime": "saturated",
+      "grip_bucket": "wet_sat",
+      "cell": "crossover:wet_sat",
+      "signature": "4a596bdc6454cb63"
+    },
+    "386b3c34-b17d-417f-bd95-cc109f776672": {
+      "match_id": "386b3c34-b17d-417f-bd95-cc109f776672",
+      "track": "highland",
+      "regime": "dry",
+      "grip_bucket": "dry",
+      "cell": "highland:dry",
+      "signature": "d9bd5b74e180edfd"
+    },
+    "39148f4e-8aa0-41d6-8c80-95c86c2f1b7c": {
+      "match_id": "39148f4e-8aa0-41d6-8c80-95c86c2f1b7c",
+      "track": "parkland",
+      "regime": "wetting",
+      "grip_bucket": "damp_var",
+      "cell": "parkland:damp_var",
+      "signature": "95fbc8e0a02d5a1a"
+    },
+    "3b91edb9-165a-4d20-b71e-11c384170923": {
+      "match_id": "3b91edb9-165a-4d20-b71e-11c384170923",
+      "track": "parkland",
+      "regime": "wetting",
+      "grip_bucket": "damp_var",
+      "cell": "parkland:damp_var",
+      "signature": "11ac79e5a603dbc8"
+    },
+    "3cea51f3-3140-4074-9870-1c044239ad24": {
+      "match_id": "3cea51f3-3140-4074-9870-1c044239ad24",
+      "track": "highland",
+      "regime": "wet",
+      "grip_bucket": "wet_sat",
+      "cell": "highland:wet_sat",
+      "signature": "cd18848ccd46ed6d"
+    },
+    "3e6fd13b-fd33-491f-b35c-6f4ed710015b": {
+      "match_id": "3e6fd13b-fd33-491f-b35c-6f4ed710015b",
+      "track": "highland",
+      "regime": "variable",
+      "grip_bucket": "damp_var",
+      "cell": "highland:damp_var",
+      "signature": "c941626bbd96c55c"
+    },
+    "4280cef7-d2b8-4134-bbd4-5f261b0e8d4b": {
+      "match_id": "4280cef7-d2b8-4134-bbd4-5f261b0e8d4b",
+      "track": "highland",
+      "regime": "dry",
+      "grip_bucket": "dry",
+      "cell": "highland:dry",
+      "signature": "a4daa9dcc98a0fb8"
+    },
+    "46346643-de09-478e-a1e3-7b0f8b36a5b1": {
+      "match_id": "46346643-de09-478e-a1e3-7b0f8b36a5b1",
+      "track": "parkland",
+      "regime": "wetting",
+      "grip_bucket": "damp_var",
+      "cell": "parkland:damp_var",
+      "signature": "afc9e28277b2ebc5"
+    },
+    "49be8a6a-d996-4091-b3bc-d5308cc8d439": {
+      "match_id": "49be8a6a-d996-4091-b3bc-d5308cc8d439",
+      "track": "crossover",
+      "regime": "saturated",
+      "grip_bucket": "wet_sat",
+      "cell": "crossover:wet_sat",
+      "signature": "95faab6da8138993"
+    },
+    "4b435db0-1a40-4876-9396-3e230d02d08b": {
+      "match_id": "4b435db0-1a40-4876-9396-3e230d02d08b",
+      "track": "crossover",
+      "regime": "drying",
+      "grip_bucket": "damp_var",
+      "cell": "crossover:damp_var",
+      "signature": "19069075af801af2"
+    },
+    "4ebb80c8-5108-4e65-8e81-beed3621a99a": {
+      "match_id": "4ebb80c8-5108-4e65-8e81-beed3621a99a",
+      "track": "parkland",
+      "regime": "drying",
+      "grip_bucket": "damp_var",
+      "cell": "parkland:damp_var",
+      "signature": "b2357e4418e35027"
+    },
+    "4f3377d7-797b-4726-88cf-c7d43de1e44f": {
+      "match_id": "4f3377d7-797b-4726-88cf-c7d43de1e44f",
+      "track": "crossover",
+      "regime": "wetting",
+      "grip_bucket": "damp_var",
+      "cell": "crossover:damp_var",
+      "signature": "434910cd16f99909"
+    },
+    "549e131d-ab70-4f72-807b-97edb9c8d7b4": {
+      "match_id": "549e131d-ab70-4f72-807b-97edb9c8d7b4",
+      "track": "parkland",
+      "regime": "drying",
+      "grip_bucket": "damp_var",
+      "cell": "parkland:damp_var",
+      "signature": "870db31e61b4a06a"
+    },
+    "55c8cf76-4b67-4ac2-9c32-72e1088d553e": {
+      "match_id": "55c8cf76-4b67-4ac2-9c32-72e1088d553e",
+      "track": "highland",
+      "regime": "wetting",
+      "grip_bucket": "damp_var",
+      "cell": "highland:damp_var",
+      "signature": "130509a2f4abf40e"
+    },
+    "56fd01d6-65a3-4633-948c-ad8cae94abe9": {
+      "match_id": "56fd01d6-65a3-4633-948c-ad8cae94abe9",
+      "track": "highland",
+      "regime": "dry",
+      "grip_bucket": "dry",
+      "cell": "highland:dry",
+      "signature": "d6b17266a78ab81b"
+    },
+    "5c3ea14a-f164-46c0-8789-99ebce3de16d": {
+      "match_id": "5c3ea14a-f164-46c0-8789-99ebce3de16d",
+      "track": "highland",
+      "regime": "saturated",
+      "grip_bucket": "wet_sat",
+      "cell": "highland:wet_sat",
+      "signature": "1e3c1ccbbb660ab4"
+    },
+    "5e36e96a-157f-4849-8fcd-78697a0e876b": {
+      "match_id": "5e36e96a-157f-4849-8fcd-78697a0e876b",
+      "track": "crossover",
+      "regime": "variable",
+      "grip_bucket": "damp_var",
+      "cell": "crossover:damp_var",
+      "signature": "aa65b9a8585d4b3e"
+    },
+    "64728852-3338-4886-8560-6778900beaad": {
+      "match_id": "64728852-3338-4886-8560-6778900beaad",
+      "track": "parkland",
+      "regime": "saturated",
+      "grip_bucket": "wet_sat",
+      "cell": "parkland:wet_sat",
+      "signature": "0aead730434c7709"
+    },
+    "654947f4-facf-41ca-935c-dbaa4173e15c": {
+      "match_id": "654947f4-facf-41ca-935c-dbaa4173e15c",
+      "track": "crossover",
+      "regime": "damp",
+      "grip_bucket": "damp_var",
+      "cell": "crossover:damp_var",
+      "signature": "3cc8be4b81142b63"
+    },
+    "79976f78-d816-418a-a3ae-3d6bf3c40a31": {
+      "match_id": "79976f78-d816-418a-a3ae-3d6bf3c40a31",
+      "track": "crossover",
+      "regime": "dry",
+      "grip_bucket": "dry",
+      "cell": "crossover:dry",
+      "signature": "76e360111611fa74"
+    },
+    "7e8e9a25-33ac-4fde-8d00-72816aa9c93d": {
+      "match_id": "7e8e9a25-33ac-4fde-8d00-72816aa9c93d",
+      "track": "parkland",
+      "regime": "saturated",
+      "grip_bucket": "wet_sat",
+      "cell": "parkland:wet_sat",
+      "signature": "11f3ed7afa1f3e38"
+    },
+    "7ed0b129-f67d-45aa-8a7c-99ba437e045a": {
+      "match_id": "7ed0b129-f67d-45aa-8a7c-99ba437e045a",
+      "track": "crossover",
+      "regime": "dry",
+      "grip_bucket": "dry",
+      "cell": "crossover:dry",
+      "signature": "2643e6789990e1a2"
+    },
+    "8034bff7-8311-4c7e-97f5-439cd850299a": {
+      "match_id": "8034bff7-8311-4c7e-97f5-439cd850299a",
+      "track": "parkland",
+      "regime": "damp",
+      "grip_bucket": "damp_var",
+      "cell": "parkland:damp_var",
+      "signature": "ec03e6e1327871de"
+    },
+    "84d0c4ec-64a5-46f2-aef0-e0d1a75cbf32": {
+      "match_id": "84d0c4ec-64a5-46f2-aef0-e0d1a75cbf32",
+      "track": "parkland",
+      "regime": "dry",
+      "grip_bucket": "dry",
+      "cell": "parkland:dry",
+      "signature": "32911dc0ad0f178f"
+    },
+    "8a04a0d6-ff33-4db1-b9dd-cebd48f8f228": {
+      "match_id": "8a04a0d6-ff33-4db1-b9dd-cebd48f8f228",
+      "track": "parkland",
+      "regime": "drying",
+      "grip_bucket": "damp_var",
+      "cell": "parkland:damp_var",
+      "signature": "12ce297d322f39ad"
+    },
+    "8bc68910-45ce-4db8-974c-e8ddb2cd28db": {
+      "match_id": "8bc68910-45ce-4db8-974c-e8ddb2cd28db",
+      "track": "parkland",
+      "regime": "damp",
+      "grip_bucket": "damp_var",
+      "cell": "parkland:damp_var",
+      "signature": "91dfed70ffdbad94"
+    },
+    "8f9ed71c-ad25-4cab-ba72-ce275ac3509f": {
+      "match_id": "8f9ed71c-ad25-4cab-ba72-ce275ac3509f",
+      "track": "parkland",
+      "regime": "wet",
+      "grip_bucket": "wet_sat",
+      "cell": "parkland:wet_sat",
+      "signature": "5580dc0112d71a09"
+    },
+    "9023479a-58f8-4423-a146-3c30c3948259": {
+      "match_id": "9023479a-58f8-4423-a146-3c30c3948259",
+      "track": "parkland",
+      "regime": "wet",
+      "grip_bucket": "wet_sat",
+      "cell": "parkland:wet_sat",
+      "signature": "465ff49f544c637e"
+    },
+    "90db9d34-18b5-43e2-b339-1427c373b4cf": {
+      "match_id": "90db9d34-18b5-43e2-b339-1427c373b4cf",
+      "track": "highland",
+      "regime": "variable",
+      "grip_bucket": "damp_var",
+      "cell": "highland:damp_var",
+      "signature": "1af52335696fdc27"
+    },
+    "92b55a98-ba44-425c-8cb2-320dbc8c7b1a": {
+      "match_id": "92b55a98-ba44-425c-8cb2-320dbc8c7b1a",
+      "track": "parkland",
+      "regime": "dry",
+      "grip_bucket": "dry",
+      "cell": "parkland:dry",
+      "signature": "e0ab43828ad6a743"
+    },
+    "92c04010-d2c6-45cc-8a31-3fe554749107": {
+      "match_id": "92c04010-d2c6-45cc-8a31-3fe554749107",
+      "track": "highland",
+      "regime": "damp",
+      "grip_bucket": "damp_var",
+      "cell": "highland:damp_var",
+      "signature": "3f91c3e4698ce1de"
+    },
+    "98375d9c-761a-4e49-8a7a-5fd31b1227fa": {
+      "match_id": "98375d9c-761a-4e49-8a7a-5fd31b1227fa",
+      "track": "crossover",
+      "regime": "variable",
+      "grip_bucket": "damp_var",
+      "cell": "crossover:damp_var",
+      "signature": "c81745d036f72d69"
+    },
+    "9c162488-58e7-49a8-bfd9-7a07b36c6d5c": {
+      "match_id": "9c162488-58e7-49a8-bfd9-7a07b36c6d5c",
+      "track": "highland",
+      "regime": "drying",
+      "grip_bucket": "damp_var",
+      "cell": "highland:damp_var",
+      "signature": "1c8baaf7a3a63095"
+    },
+    "a0aaa974-aed5-4991-a793-6c3ea50a6257": {
+      "match_id": "a0aaa974-aed5-4991-a793-6c3ea50a6257",
+      "track": "crossover",
+      "regime": "variable",
+      "grip_bucket": "damp_var",
+      "cell": "crossover:damp_var",
+      "signature": "37796716cdacf499"
+    },
+    "a9f661f6-9acd-4cfa-9bed-ed1d22ee80bd": {
+      "match_id": "a9f661f6-9acd-4cfa-9bed-ed1d22ee80bd",
+      "track": "highland",
+      "regime": "saturated",
+      "grip_bucket": "wet_sat",
+      "cell": "highland:wet_sat",
+      "signature": "701496671ef659af"
+    },
+    "ad3aad2a-2883-416e-912a-0b0bf35c2194": {
+      "match_id": "ad3aad2a-2883-416e-912a-0b0bf35c2194",
+      "track": "highland",
+      "regime": "drying",
+      "grip_bucket": "damp_var",
+      "cell": "highland:damp_var",
+      "signature": "c8be34b2fc1de43d"
+    },
+    "aec15914-fe13-4842-8baf-370ed6087f6f": {
+      "match_id": "aec15914-fe13-4842-8baf-370ed6087f6f",
+      "track": "crossover",
+      "regime": "wetting",
+      "grip_bucket": "damp_var",
+      "cell": "crossover:damp_var",
+      "signature": "cf5f0a8af9d8c731"
+    },
+    "aee8609f-202d-40c0-9dba-9eed56d7d1b9": {
+      "match_id": "aee8609f-202d-40c0-9dba-9eed56d7d1b9",
+      "track": "crossover",
+      "regime": "dry",
+      "grip_bucket": "dry",
+      "cell": "crossover:dry",
+      "signature": "17fb463bdd2ff74f"
+    },
+    "b0dbf1c0-b6e6-4d0e-9410-dead938d8309": {
+      "match_id": "b0dbf1c0-b6e6-4d0e-9410-dead938d8309",
+      "track": "highland",
+      "regime": "drying",
+      "grip_bucket": "damp_var",
+      "cell": "highland:damp_var",
+      "signature": "8ef48a9f4ef5e6b6"
+    },
+    "b15c2353-1d0e-47c5-90df-12f7c2ca4265": {
+      "match_id": "b15c2353-1d0e-47c5-90df-12f7c2ca4265",
+      "track": "parkland",
+      "regime": "variable",
+      "grip_bucket": "damp_var",
+      "cell": "parkland:damp_var",
+      "signature": "bb82772204bdc14e"
+    },
+    "b332b244-c9d3-45d8-aa28-e3ad4eb2a1db": {
+      "match_id": "b332b244-c9d3-45d8-aa28-e3ad4eb2a1db",
+      "track": "crossover",
+      "regime": "wetting",
+      "grip_bucket": "damp_var",
+      "cell": "crossover:damp_var",
+      "signature": "083ae7089f33969f"
+    },
+    "b5b45f8e-8459-4a81-94e2-514036dcc5c6": {
+      "match_id": "b5b45f8e-8459-4a81-94e2-514036dcc5c6",
+      "track": "parkland",
+      "regime": "saturated",
+      "grip_bucket": "wet_sat",
+      "cell": "parkland:wet_sat",
+      "signature": "2d2df95a7541fe98"
+    },
+    "ba92e82c-d5d9-4dc7-9c6d-8dd2d8f6bf1f": {
+      "match_id": "ba92e82c-d5d9-4dc7-9c6d-8dd2d8f6bf1f",
+      "track": "highland",
+      "regime": "variable",
+      "grip_bucket": "damp_var",
+      "cell": "highland:damp_var",
+      "signature": "8e4447dab849e238"
+    },
+    "bc6d8ac3-51e6-42db-836f-589cb21ef3da": {
+      "match_id": "bc6d8ac3-51e6-42db-836f-589cb21ef3da",
+      "track": "crossover",
+      "regime": "drying",
+      "grip_bucket": "damp_var",
+      "cell": "crossover:damp_var",
+      "signature": "5c950bef7569bb70"
+    },
+    "c0a420ce-3661-4040-9b0e-256ed1a14afc": {
+      "match_id": "c0a420ce-3661-4040-9b0e-256ed1a14afc",
+      "track": "crossover",
+      "regime": "wet",
+      "grip_bucket": "wet_sat",
+      "cell": "crossover:wet_sat",
+      "signature": "7798daca2837819f"
+    },
+    "c321641f-a75c-4835-90c6-a23a0f14f920": {
+      "match_id": "c321641f-a75c-4835-90c6-a23a0f14f920",
+      "track": "crossover",
+      "regime": "saturated",
+      "grip_bucket": "wet_sat",
+      "cell": "crossover:wet_sat",
+      "signature": "785572f6bf814874"
+    },
+    "c52a5772-9c89-4691-8d8b-bdf0c8192589": {
+      "match_id": "c52a5772-9c89-4691-8d8b-bdf0c8192589",
+      "track": "crossover",
+      "regime": "wetting",
+      "grip_bucket": "damp_var",
+      "cell": "crossover:damp_var",
+      "signature": "f9ee8b1576402f64"
+    },
+    "c6e19f6a-97e6-478c-8082-a89304f3d804": {
+      "match_id": "c6e19f6a-97e6-478c-8082-a89304f3d804",
+      "track": "highland",
+      "regime": "saturated",
+      "grip_bucket": "wet_sat",
+      "cell": "highland:wet_sat",
+      "signature": "30496a007bc40e90"
+    },
+    "d02b0d52-2e7f-42ec-9b04-2b428a27506c": {
+      "match_id": "d02b0d52-2e7f-42ec-9b04-2b428a27506c",
+      "track": "crossover",
+      "regime": "wet",
+      "grip_bucket": "wet_sat",
+      "cell": "crossover:wet_sat",
+      "signature": "9a8fba2121eb6093"
+    },
+    "d57cf12e-f57e-4c29-b22f-32130525e07f": {
+      "match_id": "d57cf12e-f57e-4c29-b22f-32130525e07f",
+      "track": "crossover",
+      "regime": "damp",
+      "grip_bucket": "damp_var",
+      "cell": "crossover:damp_var",
+      "signature": "1c7fbe9e64ac26cb"
+    },
+    "d92f84f1-77f8-4cd1-be31-01754d01bc7a": {
+      "match_id": "d92f84f1-77f8-4cd1-be31-01754d01bc7a",
+      "track": "parkland",
+      "regime": "drying",
+      "grip_bucket": "damp_var",
+      "cell": "parkland:damp_var",
+      "signature": "86c8e8fb5a6be16b"
+    },
+    "dea0d28a-2def-465d-8656-eb0181aec848": {
+      "match_id": "dea0d28a-2def-465d-8656-eb0181aec848",
+      "track": "parkland",
+      "regime": "wet",
+      "grip_bucket": "wet_sat",
+      "cell": "parkland:wet_sat",
+      "signature": "f3fb6f226ebaee49"
+    },
+    "e3c7d8c7-1875-405e-a65e-bbc5a2a7b7c9": {
+      "match_id": "e3c7d8c7-1875-405e-a65e-bbc5a2a7b7c9",
+      "track": "parkland",
+      "regime": "wetting",
+      "grip_bucket": "damp_var",
+      "cell": "parkland:damp_var",
+      "signature": "da7f87dbd13e55ea"
+    },
+    "e8b7817a-4b69-4fee-ac72-e603effb35d3": {
+      "match_id": "e8b7817a-4b69-4fee-ac72-e603effb35d3",
+      "track": "crossover",
+      "regime": "variable",
+      "grip_bucket": "damp_var",
+      "cell": "crossover:damp_var",
+      "signature": "6b4181525acf267e"
+    },
+    "eb8a61f2-889c-4d27-925b-d8e1952788bf": {
+      "match_id": "eb8a61f2-889c-4d27-925b-d8e1952788bf",
+      "track": "highland",
+      "regime": "damp",
+      "grip_bucket": "damp_var",
+      "cell": "highland:damp_var",
+      "signature": "1cd8fc005e93772f"
+    },
+    "f50da994-0d98-4041-a203-fac7e4cbff35": {
+      "match_id": "f50da994-0d98-4041-a203-fac7e4cbff35",
+      "track": "parkland",
+      "regime": "dry",
+      "grip_bucket": "dry",
+      "cell": "parkland:dry",
+      "signature": "91ca3be82f164fac"
+    },
+    "fcd1581f-3188-4b76-ac48-7353d88db05e": {
+      "match_id": "fcd1581f-3188-4b76-ac48-7353d88db05e",
+      "track": "crossover",
+      "regime": "drying",
+      "grip_bucket": "damp_var",
+      "cell": "crossover:damp_var",
+      "signature": "25a791df78872f7d"
+    },
+    "fe112d0e-5676-4ec7-a088-e5afc647ccef": {
+      "match_id": "fe112d0e-5676-4ec7-a088-e5afc647ccef",
+      "track": "highland",
+      "regime": "damp",
+      "grip_bucket": "damp_var",
+      "cell": "highland:damp_var",
+      "signature": "7b8662eb7b807752"
+    }
+  }
+}

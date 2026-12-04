@@ -1,0 +1,249 @@
+{
+  "lookup_9cell_build": {
+    "crossover_dry": "dry_balanced",
+    "crossover_saturated": "dry_balanced",
+    "crossover_wetting": "dry_balanced",
+    "highland_dry": "wet_high_downforce",
+    "highland_saturated": "dry_balanced",
+    "highland_wetting": "dry_balanced",
+    "parkland_dry": "dry_balanced",
+    "parkland_saturated": "dry_balanced",
+    "parkland_wetting": "dry_balanced"
+  },
+  "by_cell": {
+    "crossover_dry": [
+      {
+        "build": "dry_balanced",
+        "finishes": 20,
+        "n": 20,
+        "mean_time_s": 557.08
+      },
+      {
+        "build": "wet_high_downforce",
+        "finishes": 20,
+        "n": 20,
+        "mean_time_s": 557.58
+      },
+      {
+        "build": "dry_low_drag",
+        "finishes": 20,
+        "n": 20,
+        "mean_time_s": 563.8
+      },
+      {
+        "build": "damp_mid_downforce",
+        "finishes": 20,
+        "n": 20,
+        "mean_time_s": 563.81
+      }
+    ],
+    "crossover_saturated": [
+      {
+        "build": "dry_balanced",
+        "finishes": 20,
+        "n": 20,
+        "mean_time_s": 629.27
+      },
+      {
+        "build": "wet_high_downforce",
+        "finishes": 20,
+        "n": 20,
+        "mean_time_s": 629.55
+      },
+      {
+        "build": "dry_low_drag",
+        "finishes": 20,
+        "n": 20,
+        "mean_time_s": 635.52
+      },
+      {
+        "build": "damp_mid_downforce",
+        "finishes": 20,
+        "n": 20,
+        "mean_time_s": 635.85
+      }
+    ],
+    "crossover_wetting": [
+      {
+        "build": "dry_balanced",
+        "finishes": 20,
+        "n": 20,
+        "mean_time_s": 593.09
+      },
+      {
+        "build": "wet_high_downforce",
+        "finishes": 20,
+        "n": 20,
+        "mean_time_s": 593.26
+      },
+      {
+        "build": "dry_low_drag",
+        "finishes": 20,
+        "n": 20,
+        "mean_time_s": 599.39
+      },
+      {
+        "build": "damp_mid_downforce",
+        "finishes": 20,
+        "n": 20,
+        "mean_time_s": 599.61
+      }
+    ],
+    "highland_dry": [
+      {
+        "build": "wet_high_downforce",
+        "finishes": 12,
+        "n": 20,
+        "mean_time_s": 644.79
+      },
+      {
+        "build": "dry_balanced",
+        "finishes": 11,
+        "n": 20,
+        "mean_time_s": 643.63
+      },
+      {
+        "build": "damp_mid_downforce",
+        "finishes": 6,
+        "n": 20,
+        "mean_time_s": 647.77
+      },
+      {
+        "build": "dry_low_drag",
+        "finishes": 4,
+        "n": 20,
+        "mean_time_s": 645.56
+      }
+    ],
+    "highland_saturated": [
+      {
+        "build": "dry_balanced",
+        "finishes": 20,
+        "n": 20,
+        "mean_time_s": 724.67
+      },
+      {
+        "build": "wet_high_downforce",
+        "finishes": 20,
+        "n": 20,
+        "mean_time_s": 724.9
+      },
+      {
+        "build": "damp_mid_downforce",
+        "finishes": 18,
+        "n": 20,
+        "mean_time_s": 734.76
+      },
+      {
+        "build": "dry_low_drag",
+        "finishes": 17,
+        "n": 20,
+        "mean_time_s": 733.81
+      }
+    ],
+    "highland_wetting": [
+      {
+        "build": "dry_balanced",
+        "finishes": 20,
+        "n": 20,
+        "mean_time_s": 685.64
+      },
+      {
+        "build": "wet_high_downforce",
+        "finishes": 20,
+        "n": 20,
+        "mean_time_s": 685.94
+      },
+      {
+        "build": "dry_low_drag",
+        "finishes": 18,
+        "n": 20,
+        "mean_time_s": 694.46
+      },
+      {
+        "build": "damp_mid_downforce",
+        "finishes": 17,
+        "n": 20,
+        "mean_time_s": 695.38
+      }
+    ],
+    "parkland_dry": [
+      {
+        "build": "dry_balanced",
+        "finishes": 6,
+        "n": 20,
+        "mean_time_s": 486.71
+      },
+      {
+        "build": "wet_high_downforce",
+        "finishes": 6,
+        "n": 20,
+        "mean_time_s": 487.51
+      },
+      {
+        "build": "dry_low_drag",
+        "finishes": 0,
+        "n": 20,
+        "mean_time_s": null
+      },
+      {
+        "build": "damp_mid_downforce",
+        "finishes": 0,
+        "n": 20,
+        "mean_time_s": null
+      }
+    ],
+    "parkland_saturated": [
+      {
+        "build": "dry_balanced",
+        "finishes": 20,
+        "n": 20,
+        "mean_time_s": 535.96
+      },
+      {
+        "build": "wet_high_downforce",
+        "finishes": 20,
+        "n": 20,
+        "mean_time_s": 536.63
+      },
+      {
+        "build": "dry_low_drag",
+        "finishes": 20,
+        "n": 20,
+        "mean_time_s": 544.96
+      },
+      {
+        "build": "damp_mid_downforce",
+        "finishes": 20,
+        "n": 20,
+        "mean_time_s": 545.62
+      }
+    ],
+    "parkland_wetting": [
+      {
+        "build": "dry_balanced",
+        "finishes": 15,
+        "n": 20,
+        "mean_time_s": 511.4
+      },
+      {
+        "build": "wet_high_downforce",
+        "finishes": 15,
+        "n": 20,
+        "mean_time_s": 512.05
+      },
+      {
+        "build": "dry_low_drag",
+        "finishes": 7,
+        "n": 20,
+        "mean_time_s": 515.9
+      },
+      {
+        "build": "damp_mid_downforce",
+        "finishes": 7,
+        "n": 20,
+        "mean_time_s": 516.56
+      }
+    ]
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "kind": "pre_upload_audit_and_frozen_log_reconciliation_v1",
+  "phase3_denominators": {
+    "conditions_per_agent": 36,
+    "design_grid": "3 tracks (parkland, highland, crossover) x 3 wetness levels (0.0, 0.35, 0.75) x 4 scenarios (clear_air, 1_slow_car, 2_car_pack, 3_car_pack) = 36 races/agent (72 total executions)",
+    "passing_opportunities_per_agent": 54,
+    "passing_opportunities_formula": "9 track x wetness cells x (0 + 1 + 2 + 3) opponent cars = 54 opponent cars encountered per agent"
+  },
+  "phase3_36_race_reconciliation": {
+    "n_pairs": 36,
+    "exhaustive_terminal_reasons_baseline": {
+      "clean": 21,
+      "contact": 13,
+      "timeout_no_contact_no_offtrack": 1,
+      "wall_hit": 1
+    },
+    "exhaustive_terminal_reasons_candidate": {
+      "clean": 19,
+      "contact": 14,
+      "timeout_no_contact_no_offtrack": 2,
+      "wall_hit": 1
+    },
+    "paired_clean_matrix": {
+      "both_clean": 18,
+      "candidate_only_clean_rescues": 1,
+      "baseline_only_clean_regressions": 3,
+      "neither_clean": 14
+    },
+    "paired_incident_changes": {
+      "prevented_contacts_base_only": 2,
+      "new_contacts_cand_only": 3,
+      "shared_contacts_both": 11,
+      "prevented_off_track_base_only": 0,
+      "new_off_track_cand_only": 0
+    },
+    "timing_common_clean_pairs": {
+      "sign_convention": "delta_T = T_baseline - T_candidate (>0 means candidate faster)",
+      "tie_threshold_s": 0.1,
+      "n_common_clean_pairs": 18,
+      "n_excluded_pairs_one_or_both_failed": 18,
+      "cand_faster_ge_0_10s": 6,
+      "ties_within_0_10s": 8,
+      "base_faster_ge_0_10s": 4,
+      "mean_delta_s": -1.9612,
+      "median_delta_s": 0.0
+    }
+  },
+  "phase4_fresh_8_reconciliation": {
+    "n_pairs": 16,
+    "exhaustive_terminal_reasons_baseline": {
+      "off_track_only": 2,
+      "clean": 14
+    },
+    "exhaustive_terminal_reasons_candidate": {
+      "off_track_only": 1,
+      "clean": 15
+    },
+    "paired_clean_matrix": {
+      "both_clean": 14,
+      "candidate_only_clean_rescues": 1,
+      "baseline_only_clean_regressions": 0,
+      "neither_clean": 1
+    },
+    "paired_incident_changes": {
+      "prevented_contacts_base_only": 0,
+      "new_contacts_cand_only": 0,
+      "shared_contacts_both": 0,
+      "prevented_off_track_base_only": 1,
+      "new_off_track_cand_only": 0
+    },
+    "timing_common_clean_pairs": {
+      "sign_convention": "delta_T = T_baseline - T_candidate (>0 means candidate faster)",
+      "tie_threshold_s": 0.1,
+      "n_common_clean_pairs": 14,
+      "n_excluded_pairs_one_or_both_failed": 2,
+      "cand_faster_ge_0_10s": 3,
+      "ties_within_0_10s": 6,
+      "base_faster_ge_0_10s": 5,
+      "mean_delta_s": -0.0093,
+      "median_delta_s": -0.033
+    }
+  },
+  "phase5_sealed_43_reconciliation": {
+    "n_pairs": 78,
+    "exhaustive_terminal_reasons_baseline": {
+      "contact": 16,
+      "clean": 59,
+      "off_track_only": 1,
+      "timeout_no_contact_no_offtrack": 2
+    },
+    "exhaustive_terminal_reasons_candidate": {
+      "clean": 62,
+      "contact": 14,
+      "off_track_only": 1,
+      "timeout_no_contact_no_offtrack": 1
+    },
+    "paired_clean_matrix": {
+      "both_clean": 59,
+      "candidate_only_clean_rescues": 3,
+      "baseline_only_clean_regressions": 0,
+      "neither_clean": 16
+    },
+    "paired_incident_changes": {
+      "prevented_contacts_base_only": 2,
+      "new_contacts_cand_only": 0,
+      "shared_contacts_both": 14,
+      "prevented_off_track_base_only": 0,
+      "new_off_track_cand_only": 0
+    },
+    "timing_common_clean_pairs": {
+      "sign_convention": "delta_T = T_baseline - T_candidate (>0 means candidate faster)",
+      "tie_threshold_s": 0.1,
+      "n_common_clean_pairs": 59,
+      "n_excluded_pairs_one_or_both_failed": 19,
+      "cand_faster_ge_0_10s": 14,
+      "ties_within_0_10s": 35,
+      "base_faster_ge_0_10s": 10,
+      "mean_delta_s": -0.0012,
+      "median_delta_s": 0.0
+    }
+  },
+  "pre_upload_zip_verification": {
+    "zip_path": "/Users/caius/Projects/self_jev/submissions/racing/agx_v26_overtake.zip",
+    "zip_bytes": 7577322,
+    "zip_sha256": "8800c5c47364ddefa819d6cdd1540a8d864d63797cad7c3890577059e063640f",
+    "n_files": 14,
+    "all_files_match_source_dir": true,
+    "file_manifest": [
+      {
+        "file": "agent.py",
+        "bytes": 9167,
+        "sha256_16": "06e491ebb0ea5bd4",
+        "matches_source_dir": true
+      },
+      {
+        "file": "design.json",
+        "bytes": 1069,
+        "sha256_16": "ef30d806e38c3f14",
+        "matches_source_dir": true
+      },
+      {
+        "file": "formula_driver.py",
+        "bytes": 89890,
+        "sha256_16": "24849dd4dbf1e950",
+        "matches_source_dir": true
+      },
+      {
+        "file": "mechanics.npz",
+        "bytes": 1541,
+        "sha256_16": "af906af36c46fb08",
+        "matches_source_dir": true
+      },
+      {
+        "file": "plan.npz",
+        "bytes": 1492544,
+        "sha256_16": "417c4730db6132e3",
+        "matches_source_dir": true
+      },
+      {
+        "file": "strategy.py",
+        "bytes": 1008,
+        "sha256_16": "49d2add1c9b9972c",
+        "matches_source_dir": true
+      },
+      {
+        "file": "weights/bindings.npz",
+        "bytes": 36752,
+        "sha256_16": "e53241a8f02f97ef",
+        "matches_source_dir": true
+      },
+      {
+        "file": "weights/crossover/mechanics.npz",
+        "bytes": 1434,
+        "sha256_16": "619ebe034554a0ad",
+        "matches_source_dir": true
+      },
+      {
+        "file": "weights/crossover/plan.npz",
+        "bytes": 2259975,
+        "sha256_16": "9d55aff26e674af2",
+        "matches_source_dir": true
+      },
+      {
+        "file": "weights/highland/mechanics.npz",
+        "bytes": 1433,
+        "sha256_16": "b8deea881c907e06",
+        "matches_source_dir": true
+      },
+      {
+        "file": "weights/highland/plan.npz",
+        "bytes": 2257882,
+        "sha256_16": "0fb691e68e43a253",
+        "matches_source_dir": true
+      },
+      {
+        "file": "weights/nn3_pace.npz",
+        "bytes": 25522,
+        "sha256_16": "f6d2b15cd35f40bb",
+        "matches_source_dir": true
+      },
+      {
+        "file": "weights/parkland/mechanics.npz",
+        "bytes": 1541,
+        "sha256_16": "af906af36c46fb08",
+        "matches_source_dir": true
+      },
+      {
+        "file": "weights/parkland/plan.npz",
+        "bytes": 1492544,
+        "sha256_16": "417c4730db6132e3",
+        "matches_source_dir": true
+      }
+    ],
+    "critical_config_audit": {
+      "has_restored_2_70m_stopping_conflict_guard": true,
+      "free_of_reverted_2_40m_experiment": true,
+      "has_2_75m_pass_corridor_admission": true,
+      "has_wet_scaled_pass_lat_rate": true
+    },
+    "isolated_clean_unpack_execution": {
+      "parkland": {
+        "schema_ok": true,
+        "deterministic": true,
+        "not_idle": true,
+        "bounds_ok": true
+      },
+      "highland": {
+        "schema_ok": true,
+        "deterministic": true,
+        "not_idle": true,
+        "bounds_ok": true
+      },
+      "crossover": {
+        "schema_ok": true,
+        "deterministic": true,
+        "not_idle": true,
+        "bounds_ok": true
+      }
+    },
+    "all_pre_upload_checks_pass": true
+  }
+}

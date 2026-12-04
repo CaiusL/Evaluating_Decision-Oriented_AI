@@ -1,0 +1,2070 @@
+{
+  "kind": "study2b_phase0_audit_report_v1",
+  "schema_version": "overtake_contract_v1",
+  "objective_version": "shield_aware_r1_r2_common_clean_then_mean_time_v1",
+  "executor_version": "m25d_joint_envelope_tracker_v2_oneshot",
+  "action_spec_hash": "8034d5ea7addde49",
+  "wall_s": 1.8,
+  "field_provenance": {
+    "track": {
+      "source": "official agx-racing-kit mapdata",
+      "units": "enum",
+      "causality": "static race metadata"
+    },
+    "track_length_m": {
+      "source": "official agx-racing-kit mapdata",
+      "units": "m",
+      "causality": "static race metadata"
+    },
+    "wetness": {
+      "source": "native AGX weather obs",
+      "units": "0..1",
+      "causality": "instantaneous t=0"
+    },
+    "grip_bucket": {
+      "source": "deterministic threshold on native wetness (<0.15 dry, >=0.55 wet_sat, else damp_var)",
+      "units": "enum",
+      "causality": "instantaneous t=0"
+    },
+    "corner_direction": {
+      "source": "official Track centerline curvature map ahead of ego s",
+      "units": "LEFT|RIGHT",
+      "causality": "static mapdata + causal ego s"
+    },
+    "d_to_apex_m": {
+      "source": "official Track curvature peak distance ahead of ego s",
+      "units": "m",
+      "causality": "static mapdata + causal ego s"
+    },
+    "gate_dist_m": {
+      "source": "d_to_apex_m + 150.0 m fixed post-apex stabilization horizon",
+      "units": "m",
+      "causality": "deterministic function of d_to_apex_m"
+    },
+    "ego_speed_mps": {
+      "source": "native AGX self.speed",
+      "units": "m/s",
+      "causality": "instantaneous t=0"
+    },
+    "ego_n_m": {
+      "source": "native AGX Frenet lateral offset from centerline",
+      "units": "m",
+      "causality": "instantaneous t=0"
+    },
+    "lookahead_min_wl_m": {
+      "source": "official Track mapdata min left half-width over [s, s+110m] at 10m grid",
+      "units": "m",
+      "causality": "static mapdata + causal ego s"
+    },
+    "lookahead_min_wr_m": {
+      "source": "official Track mapdata min right half-width over [s, s+110m] at 10m grid",
+      "units": "m",
+      "causality": "static mapdata + causal ego s"
+    },
+    "target_rival": {
+      "source": "nearest active rival ahead in [10m, 45m] from native rival obs (seat, gap_m, dn, speed_mps); closing_rate = ego_speed - rival_speed",
+      "units": "m, m/s",
+      "causality": "instantaneous t=0"
+    },
+    "nearby_rivals": {
+      "source": "top-3 nearest active rivals in [-25m, +65m] sorted by |gap_m| from native rival obs; missing slots padded with present=False",
+      "units": "m, m/s",
+      "causality": "instantaneous t=0"
+    },
+    "left_predicted_feasible": {
+      "source": "causal corridor check using official Track mapdata + native wetness + live rival (gap_m, dn, speed_mps) with vn=0.0",
+      "units": "bool",
+      "causality": "strictly causal t=0"
+    },
+    "right_predicted_feasible": {
+      "source": "causal corridor check using official Track mapdata + native wetness + live rival (gap_m, dn, speed_mps) with vn=0.0",
+      "units": "bool",
+      "causality": "strictly causal t=0"
+    },
+    "left_min_clr_m": {
+      "source": "minimum predicted 2.4s OBB clearance along PASS_LEFT corridor (vn=0.0; capped at 9.9m; -1.0 if road-width/wet-curvature fails)",
+      "units": "m",
+      "causality": "strictly causal t=0"
+    },
+    "right_min_clr_m": {
+      "source": "minimum predicted 2.4s OBB clearance along PASS_RIGHT corridor (vn=0.0; capped at 9.9m; -1.0 if road-width/wet-curvature fails)",
+      "units": "m",
+      "causality": "strictly causal t=0"
+    }
+  },
+  "accounting_chain": {
+    "sources_screened": 75,
+    "admitted_encounters": 65,
+    "exclusions": {
+      "failed_strict_2s_restoration": 4,
+      "failed_normal_overtaking_entry_scope": 4,
+      "no_candidate_corner_encounter": 2
+    },
+    "total_counterfactual_branches": 390
+  },
+  "tokenizer_and_interface_audit": {
+    "n_prompts_audited": 65,
+    "qwen_base_model": "Qwen/Qwen3.5-0.8B-Base",
+    "qwen_letter_ids_ABC": [
+      357,
+      417,
+      351
+    ],
+    "qwen_max_length_cap": 512,
+    "qwen_token_len_min": 391,
+    "qwen_token_len_median": 395,
+    "qwen_token_len_max": 467,
+    "qwen_truncated_count": 0,
+    "qwen_answer_cue_intact_count": 65,
+    "kev_model_dir": "models/modelscope/jaredpalmer/kev-0.8b",
+    "kev_serve_max_state": 65536,
+    "kev_serve_max_branch": 73728,
+    "kev_state_token_len_max": 364,
+    "kev_state_truncated_count": 0,
+    "numeric_feature_dims": [
+      35
+    ],
+    "numeric_features_all_finite": true,
+    "all_interface_checks_passed": true
+  },
+  "overall_all_partitions": {
+    "n_encounters": 65,
+    "cells_covered": [
+      "crossover:damp_var",
+      "crossover:dry",
+      "crossover:wet_sat",
+      "highland:damp_var",
+      "highland:dry",
+      "highland:wet_sat",
+      "parkland:damp_var",
+      "parkland:dry",
+      "parkland:wet_sat"
+    ],
+    "nonempty_target_n": 62,
+    "empty_target_categories": {
+      "all_fail_both_R1_and_R2": 1,
+      "all_fail_R2": 2
+    },
+    "acceptable_set_size_dist_eps_0_15": {
+      "0": 3,
+      "1": 56,
+      "2": 4,
+      "3": 2
+    },
+    "best_of_three_action_dist": {
+      "FOLLOW": 43,
+      "PASS_LEFT": 13,
+      "PASS_RIGHT": 6
+    },
+    "r1_r2_best_action_disagreement_n": 8,
+    "initial_rejection_counts": {
+      "PASS_LEFT": 38,
+      "PASS_RIGHT": 40,
+      "both_PASS_rejected": 32
+    },
+    "policies": {
+      "FOLLOW": {
+        "n_encounters": 65,
+        "n_runs_R1_R2": 130,
+        "clean_gates": 125,
+        "clean_gate_pct": 96.15,
+        "clean_passes": 0,
+        "ego_contacts": 4,
+        "opp_only_contacts": 4,
+        "walls": 1,
+        "off_track": 1,
+        "timeouts": 0,
+        "initial_shield_rejections": 0,
+        "dynamic_aborts_runs": 0,
+        "requested_action_dist": {
+          "FOLLOW": 65
+        },
+        "accepted_macro_dist": {
+          "FOLLOW": 65
+        },
+        "eligible_oracle_n": 62,
+        "conditional_acceptable_acc_pct": {
+          "0.10": 74.19,
+          "0.15": 75.81,
+          "0.20": 79.03
+        },
+        "ref_clean_rescues_available_encounters": 1,
+        "common_clean_regret_vs_ref_n": 61,
+        "common_clean_mean_regret_vs_ref_s": 0.2194,
+        "common_clean_max_regret_vs_ref_s": 2.083,
+        "material_headroom_ge_0_20s_distinct_matches": 13,
+        "material_headroom_examples": [
+          {
+            "encounter_id": "s2b_s2b_dev_highland_dry_56fd01d6",
+            "match_id": "56fd01d6-65a3-4633-948c-ad8cae94abe9",
+            "track": "highland",
+            "grip_bucket": "dry",
+            "selector_choice": "FOLLOW",
+            "ref_action": "PASS_LEFT",
+            "regret_s": 1.267
+          },
+          {
+            "encounter_id": "s2b_s2b_dev_parkland_dry_92b55a98",
+            "match_id": "92b55a98-ba44-425c-8cb2-320dbc8c7b1a",
+            "track": "parkland",
+            "grip_bucket": "dry",
+            "selector_choice": "FOLLOW",
+            "ref_action": "PASS_RIGHT",
+            "regret_s": 0.334
+          },
+          {
+            "encounter_id": "s2b_s2b_diagnostic_eval_highland_damp_var_55c8cf76",
+            "match_id": "55c8cf76-4b67-4ac2-9c32-72e1088d553e",
+            "track": "highland",
+            "grip_bucket": "damp_var",
+            "selector_choice": "FOLLOW",
+            "ref_action": "PASS_LEFT",
+            "regret_s": 1.0
+          },
+          {
+            "encounter_id": "s2b_s2b_diagnostic_eval_highland_damp_var_90db9d34",
+            "match_id": "90db9d34-18b5-43e2-b339-1427c373b4cf",
+            "track": "highland",
+            "grip_bucket": "damp_var",
+            "selector_choice": "FOLLOW",
+            "ref_action": "PASS_LEFT",
+            "regret_s": 1.4
+          },
+          {
+            "encounter_id": "s2b_s2b_diagnostic_eval_parkland_damp_var_8034bff7",
+            "match_id": "8034bff7-8311-4c7e-97f5-439cd850299a",
+            "track": "parkland",
+            "grip_bucket": "damp_var",
+            "selector_choice": "FOLLOW",
+            "ref_action": "PASS_LEFT",
+            "regret_s": 0.267
+          },
+          {
+            "encounter_id": "s2b_s2b_train_crossover_dry_aee8609f",
+            "match_id": "aee8609f-202d-40c0-9dba-9eed56d7d1b9",
+            "track": "crossover",
+            "grip_bucket": "dry",
+            "selector_choice": "FOLLOW",
+            "ref_action": "PASS_LEFT",
+            "regret_s": 1.233
+          },
+          {
+            "encounter_id": "s2b_s2b_train_crossover_wet_sat_37de6b35",
+            "match_id": "37de6b35-eb5e-48c7-ac69-7558abe85e29",
+            "track": "crossover",
+            "grip_bucket": "wet_sat",
+            "selector_choice": "FOLLOW",
+            "ref_action": "PASS_LEFT",
+            "regret_s": 0.633
+          },
+          {
+            "encounter_id": "s2b_s2b_train_highland_damp_var_b0dbf1c0",
+            "match_id": "b0dbf1c0-b6e6-4d0e-9410-dead938d8309",
+            "track": "highland",
+            "grip_bucket": "damp_var",
+            "selector_choice": "FOLLOW",
+            "ref_action": "PASS_LEFT",
+            "regret_s": 2.083
+          },
+          {
+            "encounter_id": "s2b_s2b_train_highland_dry_386b3c34",
+            "match_id": "386b3c34-b17d-417f-bd95-cc109f776672",
+            "track": "highland",
+            "grip_bucket": "dry",
+            "selector_choice": "FOLLOW",
+            "ref_action": "PASS_LEFT",
+            "regret_s": 1.999
+          },
+          {
+            "encounter_id": "s2b_s2b_train_highland_dry_4280cef7",
+            "match_id": "4280cef7-d2b8-4134-bbd4-5f261b0e8d4b",
+            "track": "highland",
+            "grip_bucket": "dry",
+            "selector_choice": "FOLLOW",
+            "ref_action": "PASS_LEFT",
+            "regret_s": 1.001
+          }
+        ]
+      },
+      "PASS_LEFT": {
+        "n_encounters": 65,
+        "n_runs_R1_R2": 130,
+        "clean_gates": 124,
+        "clean_gate_pct": 95.38,
+        "clean_passes": 13,
+        "ego_contacts": 5,
+        "opp_only_contacts": 4,
+        "walls": 1,
+        "off_track": 1,
+        "timeouts": 0,
+        "initial_shield_rejections": 38,
+        "dynamic_aborts_runs": 35,
+        "requested_action_dist": {
+          "PASS_LEFT": 65
+        },
+        "accepted_macro_dist": {
+          "FOLLOW": 38,
+          "PASS_LEFT": 27
+        },
+        "eligible_oracle_n": 62,
+        "conditional_acceptable_acc_pct": {
+          "0.10": 24.19,
+          "0.15": 24.19,
+          "0.20": 27.42
+        },
+        "ref_clean_rescues_available_encounters": 2,
+        "common_clean_regret_vs_ref_n": 60,
+        "common_clean_mean_regret_vs_ref_s": 0.1291,
+        "common_clean_max_regret_vs_ref_s": 3.767,
+        "material_headroom_ge_0_20s_distinct_matches": 11,
+        "material_headroom_examples": [
+          {
+            "encounter_id": "s2b_s2b_cal_highland_wet_sat_3cea51f3",
+            "match_id": "3cea51f3-3140-4074-9870-1c044239ad24",
+            "track": "highland",
+            "grip_bucket": "wet_sat",
+            "selector_choice": "PASS_LEFT",
+            "ref_action": "FOLLOW",
+            "regret_s": 0.533
+          },
+          {
+            "encounter_id": "s2b_s2b_dev_crossover_damp_var_bc6d8ac3",
+            "match_id": "bc6d8ac3-51e6-42db-836f-589cb21ef3da",
+            "track": "crossover",
+            "grip_bucket": "damp_var",
+            "selector_choice": "PASS_LEFT",
+            "ref_action": "PASS_RIGHT",
+            "regret_s": 0.55
+          },
+          {
+            "encounter_id": "s2b_s2b_dev_crossover_dry_7ed0b129",
+            "match_id": "7ed0b129-f67d-45aa-8a7c-99ba437e045a",
+            "track": "crossover",
+            "grip_bucket": "dry",
+            "selector_choice": "PASS_LEFT",
+            "ref_action": "FOLLOW",
+            "regret_s": 0.317
+          },
+          {
+            "encounter_id": "s2b_s2b_dev_parkland_dry_92b55a98",
+            "match_id": "92b55a98-ba44-425c-8cb2-320dbc8c7b1a",
+            "track": "parkland",
+            "grip_bucket": "dry",
+            "selector_choice": "PASS_LEFT",
+            "ref_action": "PASS_RIGHT",
+            "regret_s": 0.567
+          },
+          {
+            "encounter_id": "s2b_s2b_diagnostic_eval_parkland_dry_84d0c4ec",
+            "match_id": "84d0c4ec-64a5-46f2-aef0-e0d1a75cbf32",
+            "track": "parkland",
+            "grip_bucket": "dry",
+            "selector_choice": "PASS_LEFT",
+            "ref_action": "PASS_RIGHT",
+            "regret_s": 0.234
+          },
+          {
+            "encounter_id": "s2b_s2b_train_crossover_damp_var_b332b244",
+            "match_id": "b332b244-c9d3-45d8-aa28-e3ad4eb2a1db",
+            "track": "crossover",
+            "grip_bucket": "damp_var",
+            "selector_choice": "PASS_LEFT",
+            "ref_action": "FOLLOW",
+            "regret_s": 0.35
+          },
+          {
+            "encounter_id": "s2b_s2b_train_crossover_wet_sat_d02b0d52",
+            "match_id": "d02b0d52-2e7f-42ec-9b04-2b428a27506c",
+            "track": "crossover",
+            "grip_bucket": "wet_sat",
+            "selector_choice": "PASS_LEFT",
+            "ref_action": "FOLLOW",
+            "regret_s": 0.3
+          },
+          {
+            "encounter_id": "s2b_s2b_train_highland_damp_var_3e6fd13b",
+            "match_id": "3e6fd13b-fd33-491f-b35c-6f4ed710015b",
+            "track": "highland",
+            "grip_bucket": "damp_var",
+            "selector_choice": "PASS_LEFT",
+            "ref_action": "PASS_RIGHT",
+            "regret_s": 3.767
+          },
+          {
+            "encounter_id": "s2b_s2b_train_highland_wet_sat_5c3ea14a",
+            "match_id": "5c3ea14a-f164-46c0-8789-99ebce3de16d",
+            "track": "highland",
+            "grip_bucket": "wet_sat",
+            "selector_choice": "PASS_LEFT",
+            "ref_action": "FOLLOW",
+            "regret_s": 0.583
+          }
+        ]
+      },
+      "PASS_RIGHT": {
+        "n_encounters": 65,
+        "n_runs_R1_R2": 130,
+        "clean_gates": 123,
+        "clean_gate_pct": 94.62,
+        "clean_passes": 6,
+        "ego_contacts": 6,
+        "opp_only_contacts": 4,
+        "walls": 1,
+        "off_track": 1,
+        "timeouts": 0,
+        "initial_shield_rejections": 40,
+        "dynamic_aborts_runs": 38,
+        "requested_action_dist": {
+          "PASS_RIGHT": 65
+        },
+        "accepted_macro_dist": {
+          "PASS_RIGHT": 25,
+          "FOLLOW": 40
+        },
+        "eligible_oracle_n": 62,
+        "conditional_acceptable_acc_pct": {
+          "0.10": 12.9,
+          "0.15": 12.9,
+          "0.20": 16.13
+        },
+        "ref_clean_rescues_available_encounters": 3,
+        "common_clean_regret_vs_ref_n": 59,
+        "common_clean_mean_regret_vs_ref_s": 0.3028,
+        "common_clean_max_regret_vs_ref_s": 2.649,
+        "material_headroom_ge_0_20s_distinct_matches": 20,
+        "material_headroom_examples": [
+          {
+            "encounter_id": "s2b_s2b_cal_highland_wet_sat_3cea51f3",
+            "match_id": "3cea51f3-3140-4074-9870-1c044239ad24",
+            "track": "highland",
+            "grip_bucket": "wet_sat",
+            "selector_choice": "PASS_RIGHT",
+            "ref_action": "FOLLOW",
+            "regret_s": 0.533
+          },
+          {
+            "encounter_id": "s2b_s2b_cal_parkland_damp_var_46346643",
+            "match_id": "46346643-de09-478e-a1e3-7b0f8b36a5b1",
+            "track": "parkland",
+            "grip_bucket": "damp_var",
+            "selector_choice": "PASS_RIGHT",
+            "ref_action": "FOLLOW",
+            "regret_s": 0.216
+          },
+          {
+            "encounter_id": "s2b_s2b_dev_highland_dry_56fd01d6",
+            "match_id": "56fd01d6-65a3-4633-948c-ad8cae94abe9",
+            "track": "highland",
+            "grip_bucket": "dry",
+            "selector_choice": "PASS_RIGHT",
+            "ref_action": "PASS_LEFT",
+            "regret_s": 1.267
+          },
+          {
+            "encounter_id": "s2b_s2b_diagnostic_eval_highland_damp_var_55c8cf76",
+            "match_id": "55c8cf76-4b67-4ac2-9c32-72e1088d553e",
+            "track": "highland",
+            "grip_bucket": "damp_var",
+            "selector_choice": "PASS_RIGHT",
+            "ref_action": "PASS_LEFT",
+            "regret_s": 1.333
+          },
+          {
+            "encounter_id": "s2b_s2b_diagnostic_eval_highland_damp_var_90db9d34",
+            "match_id": "90db9d34-18b5-43e2-b339-1427c373b4cf",
+            "track": "highland",
+            "grip_bucket": "damp_var",
+            "selector_choice": "PASS_RIGHT",
+            "ref_action": "PASS_LEFT",
+            "regret_s": 1.4
+          },
+          {
+            "encounter_id": "s2b_s2b_diagnostic_eval_parkland_damp_var_8034bff7",
+            "match_id": "8034bff7-8311-4c7e-97f5-439cd850299a",
+            "track": "parkland",
+            "grip_bucket": "damp_var",
+            "selector_choice": "PASS_RIGHT",
+            "ref_action": "PASS_LEFT",
+            "regret_s": 0.467
+          },
+          {
+            "encounter_id": "s2b_s2b_train_crossover_damp_var_12a0f6d2",
+            "match_id": "12a0f6d2-3d27-4faa-82e7-728daa940e98",
+            "track": "crossover",
+            "grip_bucket": "damp_var",
+            "selector_choice": "PASS_RIGHT",
+            "ref_action": "FOLLOW",
+            "regret_s": 0.499
+          },
+          {
+            "encounter_id": "s2b_s2b_train_crossover_dry_aee8609f",
+            "match_id": "aee8609f-202d-40c0-9dba-9eed56d7d1b9",
+            "track": "crossover",
+            "grip_bucket": "dry",
+            "selector_choice": "PASS_RIGHT",
+            "ref_action": "PASS_LEFT",
+            "regret_s": 1.233
+          },
+          {
+            "encounter_id": "s2b_s2b_train_crossover_wet_sat_37de6b35",
+            "match_id": "37de6b35-eb5e-48c7-ac69-7558abe85e29",
+            "track": "crossover",
+            "grip_bucket": "wet_sat",
+            "selector_choice": "PASS_RIGHT",
+            "ref_action": "PASS_LEFT",
+            "regret_s": 0.633
+          },
+          {
+            "encounter_id": "s2b_s2b_train_crossover_wet_sat_d02b0d52",
+            "match_id": "d02b0d52-2e7f-42ec-9b04-2b428a27506c",
+            "track": "crossover",
+            "grip_bucket": "wet_sat",
+            "selector_choice": "PASS_RIGHT",
+            "ref_action": "FOLLOW",
+            "regret_s": 0.3
+          }
+        ]
+      },
+      "OUTSIDE_RULE": {
+        "n_encounters": 65,
+        "n_runs_R1_R2": 130,
+        "clean_gates": 123,
+        "clean_gate_pct": 94.62,
+        "clean_passes": 13,
+        "ego_contacts": 6,
+        "opp_only_contacts": 4,
+        "walls": 1,
+        "off_track": 1,
+        "timeouts": 0,
+        "initial_shield_rejections": 0,
+        "dynamic_aborts_runs": 26,
+        "requested_action_dist": {
+          "FOLLOW": 40,
+          "PASS_LEFT": 16,
+          "PASS_RIGHT": 9
+        },
+        "accepted_macro_dist": {
+          "FOLLOW": 40,
+          "PASS_LEFT": 16,
+          "PASS_RIGHT": 9
+        },
+        "eligible_oracle_n": 62,
+        "conditional_acceptable_acc_pct": {
+          "0.10": 82.26,
+          "0.15": 82.26,
+          "0.20": 83.87
+        },
+        "ref_clean_rescues_available_encounters": 3,
+        "common_clean_regret_vs_ref_n": 59,
+        "common_clean_mean_regret_vs_ref_s": 0.1279,
+        "common_clean_max_regret_vs_ref_s": 3.767,
+        "material_headroom_ge_0_20s_distinct_matches": 10,
+        "material_headroom_examples": [
+          {
+            "encounter_id": "s2b_s2b_cal_highland_wet_sat_3cea51f3",
+            "match_id": "3cea51f3-3140-4074-9870-1c044239ad24",
+            "track": "highland",
+            "grip_bucket": "wet_sat",
+            "selector_choice": "PASS_LEFT",
+            "ref_action": "FOLLOW",
+            "regret_s": 0.533
+          },
+          {
+            "encounter_id": "s2b_s2b_cal_parkland_damp_var_46346643",
+            "match_id": "46346643-de09-478e-a1e3-7b0f8b36a5b1",
+            "track": "parkland",
+            "grip_bucket": "damp_var",
+            "selector_choice": "PASS_RIGHT",
+            "ref_action": "FOLLOW",
+            "regret_s": 0.216
+          },
+          {
+            "encounter_id": "s2b_s2b_train_crossover_dry_aee8609f",
+            "match_id": "aee8609f-202d-40c0-9dba-9eed56d7d1b9",
+            "track": "crossover",
+            "grip_bucket": "dry",
+            "selector_choice": "FOLLOW",
+            "ref_action": "PASS_LEFT",
+            "regret_s": 1.233
+          },
+          {
+            "encounter_id": "s2b_s2b_train_crossover_wet_sat_37de6b35",
+            "match_id": "37de6b35-eb5e-48c7-ac69-7558abe85e29",
+            "track": "crossover",
+            "grip_bucket": "wet_sat",
+            "selector_choice": "FOLLOW",
+            "ref_action": "PASS_LEFT",
+            "regret_s": 0.633
+          },
+          {
+            "encounter_id": "s2b_s2b_train_crossover_wet_sat_d02b0d52",
+            "match_id": "d02b0d52-2e7f-42ec-9b04-2b428a27506c",
+            "track": "crossover",
+            "grip_bucket": "wet_sat",
+            "selector_choice": "PASS_RIGHT",
+            "ref_action": "FOLLOW",
+            "regret_s": 0.3
+          },
+          {
+            "encounter_id": "s2b_s2b_train_highland_damp_var_3e6fd13b",
+            "match_id": "3e6fd13b-fd33-491f-b35c-6f4ed710015b",
+            "track": "highland",
+            "grip_bucket": "damp_var",
+            "selector_choice": "PASS_LEFT",
+            "ref_action": "PASS_RIGHT",
+            "regret_s": 3.767
+          },
+          {
+            "encounter_id": "s2b_s2b_train_highland_wet_sat_5c3ea14a",
+            "match_id": "5c3ea14a-f164-46c0-8789-99ebce3de16d",
+            "track": "highland",
+            "grip_bucket": "wet_sat",
+            "selector_choice": "PASS_LEFT",
+            "ref_action": "FOLLOW",
+            "regret_s": 0.583
+          }
+        ]
+      },
+      "KINEMATIC_RULE": {
+        "n_encounters": 65,
+        "n_runs_R1_R2": 130,
+        "clean_gates": 122,
+        "clean_gate_pct": 93.85,
+        "clean_passes": 13,
+        "ego_contacts": 7,
+        "opp_only_contacts": 4,
+        "walls": 1,
+        "off_track": 1,
+        "timeouts": 0,
+        "initial_shield_rejections": 0,
+        "dynamic_aborts_runs": 23,
+        "requested_action_dist": {
+          "PASS_RIGHT": 9,
+          "FOLLOW": 42,
+          "PASS_LEFT": 14
+        },
+        "accepted_macro_dist": {
+          "PASS_RIGHT": 9,
+          "FOLLOW": 42,
+          "PASS_LEFT": 14
+        },
+        "eligible_oracle_n": 62,
+        "conditional_acceptable_acc_pct": {
+          "0.10": 70.97,
+          "0.15": 72.58,
+          "0.20": 77.42
+        },
+        "ref_clean_rescues_available_encounters": 4,
+        "common_clean_regret_vs_ref_n": 58,
+        "common_clean_mean_regret_vs_ref_s": 0.1626,
+        "common_clean_max_regret_vs_ref_s": 3.767,
+        "material_headroom_ge_0_20s_distinct_matches": 14,
+        "material_headroom_examples": [
+          {
+            "encounter_id": "s2b_s2b_cal_highland_wet_sat_3cea51f3",
+            "match_id": "3cea51f3-3140-4074-9870-1c044239ad24",
+            "track": "highland",
+            "grip_bucket": "wet_sat",
+            "selector_choice": "PASS_LEFT",
+            "ref_action": "FOLLOW",
+            "regret_s": 0.533
+          },
+          {
+            "encounter_id": "s2b_s2b_dev_crossover_dry_7ed0b129",
+            "match_id": "7ed0b129-f67d-45aa-8a7c-99ba437e045a",
+            "track": "crossover",
+            "grip_bucket": "dry",
+            "selector_choice": "PASS_LEFT",
+            "ref_action": "FOLLOW",
+            "regret_s": 0.317
+          },
+          {
+            "encounter_id": "s2b_s2b_train_crossover_damp_var_12a0f6d2",
+            "match_id": "12a0f6d2-3d27-4faa-82e7-728daa940e98",
+            "track": "crossover",
+            "grip_bucket": "damp_var",
+            "selector_choice": "PASS_RIGHT",
+            "ref_action": "FOLLOW",
+            "regret_s": 0.499
+          },
+          {
+            "encounter_id": "s2b_s2b_train_crossover_damp_var_b332b244",
+            "match_id": "b332b244-c9d3-45d8-aa28-e3ad4eb2a1db",
+            "track": "crossover",
+            "grip_bucket": "damp_var",
+            "selector_choice": "PASS_LEFT",
+            "ref_action": "FOLLOW",
+            "regret_s": 0.35
+          },
+          {
+            "encounter_id": "s2b_s2b_train_crossover_dry_aee8609f",
+            "match_id": "aee8609f-202d-40c0-9dba-9eed56d7d1b9",
+            "track": "crossover",
+            "grip_bucket": "dry",
+            "selector_choice": "FOLLOW",
+            "ref_action": "PASS_LEFT",
+            "regret_s": 1.233
+          },
+          {
+            "encounter_id": "s2b_s2b_train_crossover_wet_sat_d02b0d52",
+            "match_id": "d02b0d52-2e7f-42ec-9b04-2b428a27506c",
+            "track": "crossover",
+            "grip_bucket": "wet_sat",
+            "selector_choice": "PASS_RIGHT",
+            "ref_action": "FOLLOW",
+            "regret_s": 0.3
+          },
+          {
+            "encounter_id": "s2b_s2b_train_highland_damp_var_3e6fd13b",
+            "match_id": "3e6fd13b-fd33-491f-b35c-6f4ed710015b",
+            "track": "highland",
+            "grip_bucket": "damp_var",
+            "selector_choice": "PASS_LEFT",
+            "ref_action": "PASS_RIGHT",
+            "regret_s": 3.767
+          },
+          {
+            "encounter_id": "s2b_s2b_train_highland_damp_var_eb8a61f2",
+            "match_id": "eb8a61f2-889c-4d27-925b-d8e1952788bf",
+            "track": "highland",
+            "grip_bucket": "damp_var",
+            "selector_choice": "PASS_RIGHT",
+            "ref_action": "FOLLOW",
+            "regret_s": 0.317
+          },
+          {
+            "encounter_id": "s2b_s2b_train_highland_dry_4280cef7",
+            "match_id": "4280cef7-d2b8-4134-bbd4-5f261b0e8d4b",
+            "track": "highland",
+            "grip_bucket": "dry",
+            "selector_choice": "FOLLOW",
+            "ref_action": "PASS_LEFT",
+            "regret_s": 1.001
+          },
+          {
+            "encounter_id": "s2b_s2b_train_highland_wet_sat_a9f661f6",
+            "match_id": "a9f661f6-9acd-4cfa-9bed-ed1d22ee80bd",
+            "track": "highland",
+            "grip_bucket": "wet_sat",
+            "selector_choice": "FOLLOW",
+            "ref_action": "PASS_RIGHT",
+            "regret_s": 0.4
+          }
+        ]
+      }
+    }
+  },
+  "by_partition": {
+    "s2b_train": {
+      "n_encounters": 34,
+      "cells_covered": [
+        "crossover:damp_var",
+        "crossover:dry",
+        "crossover:wet_sat",
+        "highland:damp_var",
+        "highland:dry",
+        "highland:wet_sat",
+        "parkland:damp_var",
+        "parkland:dry",
+        "parkland:wet_sat"
+      ],
+      "nonempty_target_n": 32,
+      "empty_target_categories": {
+        "all_fail_R2": 2
+      },
+      "acceptable_set_size_dist_eps_0_15": {
+        "0": 2,
+        "1": 30,
+        "2": 2
+      },
+      "best_of_three_action_dist": {
+        "FOLLOW": 22,
+        "PASS_LEFT": 7,
+        "PASS_RIGHT": 3
+      },
+      "r1_r2_best_action_disagreement_n": 5,
+      "initial_rejection_counts": {
+        "PASS_LEFT": 20,
+        "PASS_RIGHT": 21,
+        "both_PASS_rejected": 17
+      },
+      "policies": {
+        "FOLLOW": {
+          "n_encounters": 34,
+          "n_runs_R1_R2": 68,
+          "clean_gates": 65,
+          "clean_gate_pct": 95.59,
+          "clean_passes": 0,
+          "ego_contacts": 3,
+          "opp_only_contacts": 3,
+          "walls": 0,
+          "off_track": 0,
+          "timeouts": 0,
+          "initial_shield_rejections": 0,
+          "dynamic_aborts_runs": 0,
+          "requested_action_dist": {
+            "FOLLOW": 34
+          },
+          "accepted_macro_dist": {
+            "FOLLOW": 34
+          },
+          "eligible_oracle_n": 32,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 71.88,
+            "0.15": 71.88,
+            "0.20": 75.0
+          },
+          "ref_clean_rescues_available_encounters": 1,
+          "common_clean_regret_vs_ref_n": 31,
+          "common_clean_mean_regret_vs_ref_s": 0.2806,
+          "common_clean_max_regret_vs_ref_s": 2.083,
+          "material_headroom_ge_0_20s_distinct_matches": 8,
+          "material_headroom_examples": [
+            {
+              "encounter_id": "s2b_s2b_train_crossover_dry_aee8609f",
+              "match_id": "aee8609f-202d-40c0-9dba-9eed56d7d1b9",
+              "track": "crossover",
+              "grip_bucket": "dry",
+              "selector_choice": "FOLLOW",
+              "ref_action": "PASS_LEFT",
+              "regret_s": 1.233
+            },
+            {
+              "encounter_id": "s2b_s2b_train_crossover_wet_sat_37de6b35",
+              "match_id": "37de6b35-eb5e-48c7-ac69-7558abe85e29",
+              "track": "crossover",
+              "grip_bucket": "wet_sat",
+              "selector_choice": "FOLLOW",
+              "ref_action": "PASS_LEFT",
+              "regret_s": 0.633
+            },
+            {
+              "encounter_id": "s2b_s2b_train_highland_damp_var_b0dbf1c0",
+              "match_id": "b0dbf1c0-b6e6-4d0e-9410-dead938d8309",
+              "track": "highland",
+              "grip_bucket": "damp_var",
+              "selector_choice": "FOLLOW",
+              "ref_action": "PASS_LEFT",
+              "regret_s": 2.083
+            },
+            {
+              "encounter_id": "s2b_s2b_train_highland_dry_386b3c34",
+              "match_id": "386b3c34-b17d-417f-bd95-cc109f776672",
+              "track": "highland",
+              "grip_bucket": "dry",
+              "selector_choice": "FOLLOW",
+              "ref_action": "PASS_LEFT",
+              "regret_s": 1.999
+            },
+            {
+              "encounter_id": "s2b_s2b_train_highland_dry_4280cef7",
+              "match_id": "4280cef7-d2b8-4134-bbd4-5f261b0e8d4b",
+              "track": "highland",
+              "grip_bucket": "dry",
+              "selector_choice": "FOLLOW",
+              "ref_action": "PASS_LEFT",
+              "regret_s": 1.001
+            },
+            {
+              "encounter_id": "s2b_s2b_train_highland_wet_sat_a9f661f6",
+              "match_id": "a9f661f6-9acd-4cfa-9bed-ed1d22ee80bd",
+              "track": "highland",
+              "grip_bucket": "wet_sat",
+              "selector_choice": "FOLLOW",
+              "ref_action": "PASS_RIGHT",
+              "regret_s": 0.4
+            },
+            {
+              "encounter_id": "s2b_s2b_train_parkland_dry_f50da994",
+              "match_id": "f50da994-0d98-4041-a203-fac7e4cbff35",
+              "track": "parkland",
+              "grip_bucket": "dry",
+              "selector_choice": "FOLLOW",
+              "ref_action": "PASS_LEFT",
+              "regret_s": 1.15
+            }
+          ]
+        },
+        "PASS_LEFT": {
+          "n_encounters": 34,
+          "n_runs_R1_R2": 68,
+          "clean_gates": 64,
+          "clean_gate_pct": 94.12,
+          "clean_passes": 8,
+          "ego_contacts": 4,
+          "opp_only_contacts": 3,
+          "walls": 0,
+          "off_track": 0,
+          "timeouts": 0,
+          "initial_shield_rejections": 20,
+          "dynamic_aborts_runs": 18,
+          "requested_action_dist": {
+            "PASS_LEFT": 34
+          },
+          "accepted_macro_dist": {
+            "FOLLOW": 20,
+            "PASS_LEFT": 14
+          },
+          "eligible_oracle_n": 32,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 25.0,
+            "0.15": 25.0,
+            "0.20": 28.12
+          },
+          "ref_clean_rescues_available_encounters": 2,
+          "common_clean_regret_vs_ref_n": 30,
+          "common_clean_mean_regret_vs_ref_s": 0.175,
+          "common_clean_max_regret_vs_ref_s": 3.767,
+          "material_headroom_ge_0_20s_distinct_matches": 6,
+          "material_headroom_examples": [
+            {
+              "encounter_id": "s2b_s2b_train_crossover_damp_var_b332b244",
+              "match_id": "b332b244-c9d3-45d8-aa28-e3ad4eb2a1db",
+              "track": "crossover",
+              "grip_bucket": "damp_var",
+              "selector_choice": "PASS_LEFT",
+              "ref_action": "FOLLOW",
+              "regret_s": 0.35
+            },
+            {
+              "encounter_id": "s2b_s2b_train_crossover_wet_sat_d02b0d52",
+              "match_id": "d02b0d52-2e7f-42ec-9b04-2b428a27506c",
+              "track": "crossover",
+              "grip_bucket": "wet_sat",
+              "selector_choice": "PASS_LEFT",
+              "ref_action": "FOLLOW",
+              "regret_s": 0.3
+            },
+            {
+              "encounter_id": "s2b_s2b_train_highland_damp_var_3e6fd13b",
+              "match_id": "3e6fd13b-fd33-491f-b35c-6f4ed710015b",
+              "track": "highland",
+              "grip_bucket": "damp_var",
+              "selector_choice": "PASS_LEFT",
+              "ref_action": "PASS_RIGHT",
+              "regret_s": 3.767
+            },
+            {
+              "encounter_id": "s2b_s2b_train_highland_wet_sat_5c3ea14a",
+              "match_id": "5c3ea14a-f164-46c0-8789-99ebce3de16d",
+              "track": "highland",
+              "grip_bucket": "wet_sat",
+              "selector_choice": "PASS_LEFT",
+              "ref_action": "FOLLOW",
+              "regret_s": 0.583
+            }
+          ]
+        },
+        "PASS_RIGHT": {
+          "n_encounters": 34,
+          "n_runs_R1_R2": 68,
+          "clean_gates": 65,
+          "clean_gate_pct": 95.59,
+          "clean_passes": 5,
+          "ego_contacts": 3,
+          "opp_only_contacts": 3,
+          "walls": 0,
+          "off_track": 0,
+          "timeouts": 0,
+          "initial_shield_rejections": 21,
+          "dynamic_aborts_runs": 21,
+          "requested_action_dist": {
+            "PASS_RIGHT": 34
+          },
+          "accepted_macro_dist": {
+            "PASS_RIGHT": 13,
+            "FOLLOW": 21
+          },
+          "eligible_oracle_n": 32,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 9.38,
+            "0.15": 9.38,
+            "0.20": 12.5
+          },
+          "ref_clean_rescues_available_encounters": 1,
+          "common_clean_regret_vs_ref_n": 31,
+          "common_clean_mean_regret_vs_ref_s": 0.3973,
+          "common_clean_max_regret_vs_ref_s": 2.649,
+          "material_headroom_ge_0_20s_distinct_matches": 12,
+          "material_headroom_examples": [
+            {
+              "encounter_id": "s2b_s2b_train_crossover_damp_var_12a0f6d2",
+              "match_id": "12a0f6d2-3d27-4faa-82e7-728daa940e98",
+              "track": "crossover",
+              "grip_bucket": "damp_var",
+              "selector_choice": "PASS_RIGHT",
+              "ref_action": "FOLLOW",
+              "regret_s": 0.499
+            },
+            {
+              "encounter_id": "s2b_s2b_train_crossover_dry_aee8609f",
+              "match_id": "aee8609f-202d-40c0-9dba-9eed56d7d1b9",
+              "track": "crossover",
+              "grip_bucket": "dry",
+              "selector_choice": "PASS_RIGHT",
+              "ref_action": "PASS_LEFT",
+              "regret_s": 1.233
+            },
+            {
+              "encounter_id": "s2b_s2b_train_crossover_wet_sat_37de6b35",
+              "match_id": "37de6b35-eb5e-48c7-ac69-7558abe85e29",
+              "track": "crossover",
+              "grip_bucket": "wet_sat",
+              "selector_choice": "PASS_RIGHT",
+              "ref_action": "PASS_LEFT",
+              "regret_s": 0.633
+            },
+            {
+              "encounter_id": "s2b_s2b_train_crossover_wet_sat_d02b0d52",
+              "match_id": "d02b0d52-2e7f-42ec-9b04-2b428a27506c",
+              "track": "crossover",
+              "grip_bucket": "wet_sat",
+              "selector_choice": "PASS_RIGHT",
+              "ref_action": "FOLLOW",
+              "regret_s": 0.3
+            },
+            {
+              "encounter_id": "s2b_s2b_train_highland_damp_var_b0dbf1c0",
+              "match_id": "b0dbf1c0-b6e6-4d0e-9410-dead938d8309",
+              "track": "highland",
+              "grip_bucket": "damp_var",
+              "selector_choice": "PASS_RIGHT",
+              "ref_action": "PASS_LEFT",
+              "regret_s": 2.649
+            },
+            {
+              "encounter_id": "s2b_s2b_train_highland_damp_var_eb8a61f2",
+              "match_id": "eb8a61f2-889c-4d27-925b-d8e1952788bf",
+              "track": "highland",
+              "grip_bucket": "damp_var",
+              "selector_choice": "PASS_RIGHT",
+              "ref_action": "FOLLOW",
+              "regret_s": 0.317
+            },
+            {
+              "encounter_id": "s2b_s2b_train_highland_dry_386b3c34",
+              "match_id": "386b3c34-b17d-417f-bd95-cc109f776672",
+              "track": "highland",
+              "grip_bucket": "dry",
+              "selector_choice": "PASS_RIGHT",
+              "ref_action": "PASS_LEFT",
+              "regret_s": 1.999
+            },
+            {
+              "encounter_id": "s2b_s2b_train_highland_dry_4280cef7",
+              "match_id": "4280cef7-d2b8-4134-bbd4-5f261b0e8d4b",
+              "track": "highland",
+              "grip_bucket": "dry",
+              "selector_choice": "PASS_RIGHT",
+              "ref_action": "PASS_LEFT",
+              "regret_s": 1.483
+            },
+            {
+              "encounter_id": "s2b_s2b_train_highland_wet_sat_5c3ea14a",
+              "match_id": "5c3ea14a-f164-46c0-8789-99ebce3de16d",
+              "track": "highland",
+              "grip_bucket": "wet_sat",
+              "selector_choice": "PASS_RIGHT",
+              "ref_action": "FOLLOW",
+              "regret_s": 0.583
+            },
+            {
+              "encounter_id": "s2b_s2b_train_parkland_damp_var_33401dfe",
+              "match_id": "33401dfe-a473-489d-9d86-f00c52abd45f",
+              "track": "parkland",
+              "grip_bucket": "damp_var",
+              "selector_choice": "PASS_RIGHT",
+              "ref_action": "PASS_LEFT",
+              "regret_s": 0.3
+            }
+          ]
+        },
+        "OUTSIDE_RULE": {
+          "n_encounters": 34,
+          "n_runs_R1_R2": 68,
+          "clean_gates": 64,
+          "clean_gate_pct": 94.12,
+          "clean_passes": 8,
+          "ego_contacts": 4,
+          "opp_only_contacts": 3,
+          "walls": 0,
+          "off_track": 0,
+          "timeouts": 0,
+          "initial_shield_rejections": 0,
+          "dynamic_aborts_runs": 14,
+          "requested_action_dist": {
+            "FOLLOW": 22,
+            "PASS_RIGHT": 4,
+            "PASS_LEFT": 8
+          },
+          "accepted_macro_dist": {
+            "FOLLOW": 22,
+            "PASS_RIGHT": 4,
+            "PASS_LEFT": 8
+          },
+          "eligible_oracle_n": 32,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 75.0,
+            "0.15": 75.0,
+            "0.20": 78.12
+          },
+          "ref_clean_rescues_available_encounters": 2,
+          "common_clean_regret_vs_ref_n": 30,
+          "common_clean_mean_regret_vs_ref_s": 0.2233,
+          "common_clean_max_regret_vs_ref_s": 3.767,
+          "material_headroom_ge_0_20s_distinct_matches": 7,
+          "material_headroom_examples": [
+            {
+              "encounter_id": "s2b_s2b_train_crossover_dry_aee8609f",
+              "match_id": "aee8609f-202d-40c0-9dba-9eed56d7d1b9",
+              "track": "crossover",
+              "grip_bucket": "dry",
+              "selector_choice": "FOLLOW",
+              "ref_action": "PASS_LEFT",
+              "regret_s": 1.233
+            },
+            {
+              "encounter_id": "s2b_s2b_train_crossover_wet_sat_37de6b35",
+              "match_id": "37de6b35-eb5e-48c7-ac69-7558abe85e29",
+              "track": "crossover",
+              "grip_bucket": "wet_sat",
+              "selector_choice": "FOLLOW",
+              "ref_action": "PASS_LEFT",
+              "regret_s": 0.633
+            },
+            {
+              "encounter_id": "s2b_s2b_train_crossover_wet_sat_d02b0d52",
+              "match_id": "d02b0d52-2e7f-42ec-9b04-2b428a27506c",
+              "track": "crossover",
+              "grip_bucket": "wet_sat",
+              "selector_choice": "PASS_RIGHT",
+              "ref_action": "FOLLOW",
+              "regret_s": 0.3
+            },
+            {
+              "encounter_id": "s2b_s2b_train_highland_damp_var_3e6fd13b",
+              "match_id": "3e6fd13b-fd33-491f-b35c-6f4ed710015b",
+              "track": "highland",
+              "grip_bucket": "damp_var",
+              "selector_choice": "PASS_LEFT",
+              "ref_action": "PASS_RIGHT",
+              "regret_s": 3.767
+            },
+            {
+              "encounter_id": "s2b_s2b_train_highland_wet_sat_5c3ea14a",
+              "match_id": "5c3ea14a-f164-46c0-8789-99ebce3de16d",
+              "track": "highland",
+              "grip_bucket": "wet_sat",
+              "selector_choice": "PASS_LEFT",
+              "ref_action": "FOLLOW",
+              "regret_s": 0.583
+            }
+          ]
+        },
+        "KINEMATIC_RULE": {
+          "n_encounters": 34,
+          "n_runs_R1_R2": 68,
+          "clean_gates": 64,
+          "clean_gate_pct": 94.12,
+          "clean_passes": 7,
+          "ego_contacts": 4,
+          "opp_only_contacts": 3,
+          "walls": 0,
+          "off_track": 0,
+          "timeouts": 0,
+          "initial_shield_rejections": 0,
+          "dynamic_aborts_runs": 15,
+          "requested_action_dist": {
+            "PASS_RIGHT": 5,
+            "FOLLOW": 23,
+            "PASS_LEFT": 6
+          },
+          "accepted_macro_dist": {
+            "PASS_RIGHT": 5,
+            "FOLLOW": 23,
+            "PASS_LEFT": 6
+          },
+          "eligible_oracle_n": 32,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 62.5,
+            "0.15": 62.5,
+            "0.20": 68.75
+          },
+          "ref_clean_rescues_available_encounters": 2,
+          "common_clean_regret_vs_ref_n": 30,
+          "common_clean_mean_regret_vs_ref_s": 0.2739,
+          "common_clean_max_regret_vs_ref_s": 3.767,
+          "material_headroom_ge_0_20s_distinct_matches": 10,
+          "material_headroom_examples": [
+            {
+              "encounter_id": "s2b_s2b_train_crossover_damp_var_12a0f6d2",
+              "match_id": "12a0f6d2-3d27-4faa-82e7-728daa940e98",
+              "track": "crossover",
+              "grip_bucket": "damp_var",
+              "selector_choice": "PASS_RIGHT",
+              "ref_action": "FOLLOW",
+              "regret_s": 0.499
+            },
+            {
+              "encounter_id": "s2b_s2b_train_crossover_damp_var_b332b244",
+              "match_id": "b332b244-c9d3-45d8-aa28-e3ad4eb2a1db",
+              "track": "crossover",
+              "grip_bucket": "damp_var",
+              "selector_choice": "PASS_LEFT",
+              "ref_action": "FOLLOW",
+              "regret_s": 0.35
+            },
+            {
+              "encounter_id": "s2b_s2b_train_crossover_dry_aee8609f",
+              "match_id": "aee8609f-202d-40c0-9dba-9eed56d7d1b9",
+              "track": "crossover",
+              "grip_bucket": "dry",
+              "selector_choice": "FOLLOW",
+              "ref_action": "PASS_LEFT",
+              "regret_s": 1.233
+            },
+            {
+              "encounter_id": "s2b_s2b_train_crossover_wet_sat_d02b0d52",
+              "match_id": "d02b0d52-2e7f-42ec-9b04-2b428a27506c",
+              "track": "crossover",
+              "grip_bucket": "wet_sat",
+              "selector_choice": "PASS_RIGHT",
+              "ref_action": "FOLLOW",
+              "regret_s": 0.3
+            },
+            {
+              "encounter_id": "s2b_s2b_train_highland_damp_var_3e6fd13b",
+              "match_id": "3e6fd13b-fd33-491f-b35c-6f4ed710015b",
+              "track": "highland",
+              "grip_bucket": "damp_var",
+              "selector_choice": "PASS_LEFT",
+              "ref_action": "PASS_RIGHT",
+              "regret_s": 3.767
+            },
+            {
+              "encounter_id": "s2b_s2b_train_highland_damp_var_eb8a61f2",
+              "match_id": "eb8a61f2-889c-4d27-925b-d8e1952788bf",
+              "track": "highland",
+              "grip_bucket": "damp_var",
+              "selector_choice": "PASS_RIGHT",
+              "ref_action": "FOLLOW",
+              "regret_s": 0.317
+            },
+            {
+              "encounter_id": "s2b_s2b_train_highland_dry_4280cef7",
+              "match_id": "4280cef7-d2b8-4134-bbd4-5f261b0e8d4b",
+              "track": "highland",
+              "grip_bucket": "dry",
+              "selector_choice": "FOLLOW",
+              "ref_action": "PASS_LEFT",
+              "regret_s": 1.001
+            },
+            {
+              "encounter_id": "s2b_s2b_train_highland_wet_sat_a9f661f6",
+              "match_id": "a9f661f6-9acd-4cfa-9bed-ed1d22ee80bd",
+              "track": "highland",
+              "grip_bucket": "wet_sat",
+              "selector_choice": "FOLLOW",
+              "ref_action": "PASS_RIGHT",
+              "regret_s": 0.4
+            }
+          ]
+        }
+      }
+    },
+    "s2b_dev": {
+      "n_encounters": 14,
+      "cells_covered": [
+        "crossover:damp_var",
+        "crossover:dry",
+        "crossover:wet_sat",
+        "highland:damp_var",
+        "highland:dry",
+        "highland:wet_sat",
+        "parkland:damp_var",
+        "parkland:dry",
+        "parkland:wet_sat"
+      ],
+      "nonempty_target_n": 14,
+      "empty_target_categories": {},
+      "acceptable_set_size_dist_eps_0_15": {
+        "1": 13,
+        "3": 1
+      },
+      "best_of_three_action_dist": {
+        "PASS_RIGHT": 2,
+        "FOLLOW": 11,
+        "PASS_LEFT": 1
+      },
+      "r1_r2_best_action_disagreement_n": 1,
+      "initial_rejection_counts": {
+        "PASS_LEFT": 9,
+        "PASS_RIGHT": 10,
+        "both_PASS_rejected": 8
+      },
+      "policies": {
+        "FOLLOW": {
+          "n_encounters": 14,
+          "n_runs_R1_R2": 28,
+          "clean_gates": 28,
+          "clean_gate_pct": 100.0,
+          "clean_passes": 0,
+          "ego_contacts": 0,
+          "opp_only_contacts": 0,
+          "walls": 0,
+          "off_track": 0,
+          "timeouts": 0,
+          "initial_shield_rejections": 0,
+          "dynamic_aborts_runs": 0,
+          "requested_action_dist": {
+            "FOLLOW": 14
+          },
+          "accepted_macro_dist": {
+            "FOLLOW": 14
+          },
+          "eligible_oracle_n": 14,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 78.57,
+            "0.15": 78.57,
+            "0.20": 85.71
+          },
+          "ref_clean_rescues_available_encounters": 0,
+          "common_clean_regret_vs_ref_n": 14,
+          "common_clean_mean_regret_vs_ref_s": 0.1274,
+          "common_clean_max_regret_vs_ref_s": 1.267,
+          "material_headroom_ge_0_20s_distinct_matches": 2,
+          "material_headroom_examples": [
+            {
+              "encounter_id": "s2b_s2b_dev_highland_dry_56fd01d6",
+              "match_id": "56fd01d6-65a3-4633-948c-ad8cae94abe9",
+              "track": "highland",
+              "grip_bucket": "dry",
+              "selector_choice": "FOLLOW",
+              "ref_action": "PASS_LEFT",
+              "regret_s": 1.267
+            },
+            {
+              "encounter_id": "s2b_s2b_dev_parkland_dry_92b55a98",
+              "match_id": "92b55a98-ba44-425c-8cb2-320dbc8c7b1a",
+              "track": "parkland",
+              "grip_bucket": "dry",
+              "selector_choice": "FOLLOW",
+              "ref_action": "PASS_RIGHT",
+              "regret_s": 0.334
+            }
+          ]
+        },
+        "PASS_LEFT": {
+          "n_encounters": 14,
+          "n_runs_R1_R2": 28,
+          "clean_gates": 28,
+          "clean_gate_pct": 100.0,
+          "clean_passes": 2,
+          "ego_contacts": 0,
+          "opp_only_contacts": 0,
+          "walls": 0,
+          "off_track": 0,
+          "timeouts": 0,
+          "initial_shield_rejections": 9,
+          "dynamic_aborts_runs": 8,
+          "requested_action_dist": {
+            "PASS_LEFT": 14
+          },
+          "accepted_macro_dist": {
+            "PASS_LEFT": 5,
+            "FOLLOW": 9
+          },
+          "eligible_oracle_n": 14,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 14.29,
+            "0.15": 14.29,
+            "0.20": 14.29
+          },
+          "ref_clean_rescues_available_encounters": 0,
+          "common_clean_regret_vs_ref_n": 14,
+          "common_clean_mean_regret_vs_ref_s": 0.1095,
+          "common_clean_max_regret_vs_ref_s": 0.567,
+          "material_headroom_ge_0_20s_distinct_matches": 3,
+          "material_headroom_examples": [
+            {
+              "encounter_id": "s2b_s2b_dev_crossover_damp_var_bc6d8ac3",
+              "match_id": "bc6d8ac3-51e6-42db-836f-589cb21ef3da",
+              "track": "crossover",
+              "grip_bucket": "damp_var",
+              "selector_choice": "PASS_LEFT",
+              "ref_action": "PASS_RIGHT",
+              "regret_s": 0.55
+            },
+            {
+              "encounter_id": "s2b_s2b_dev_crossover_dry_7ed0b129",
+              "match_id": "7ed0b129-f67d-45aa-8a7c-99ba437e045a",
+              "track": "crossover",
+              "grip_bucket": "dry",
+              "selector_choice": "PASS_LEFT",
+              "ref_action": "FOLLOW",
+              "regret_s": 0.317
+            },
+            {
+              "encounter_id": "s2b_s2b_dev_parkland_dry_92b55a98",
+              "match_id": "92b55a98-ba44-425c-8cb2-320dbc8c7b1a",
+              "track": "parkland",
+              "grip_bucket": "dry",
+              "selector_choice": "PASS_LEFT",
+              "ref_action": "PASS_RIGHT",
+              "regret_s": 0.567
+            }
+          ]
+        },
+        "PASS_RIGHT": {
+          "n_encounters": 14,
+          "n_runs_R1_R2": 28,
+          "clean_gates": 27,
+          "clean_gate_pct": 96.43,
+          "clean_passes": 1,
+          "ego_contacts": 1,
+          "opp_only_contacts": 0,
+          "walls": 0,
+          "off_track": 0,
+          "timeouts": 0,
+          "initial_shield_rejections": 10,
+          "dynamic_aborts_runs": 2,
+          "requested_action_dist": {
+            "PASS_RIGHT": 14
+          },
+          "accepted_macro_dist": {
+            "PASS_RIGHT": 4,
+            "FOLLOW": 10
+          },
+          "eligible_oracle_n": 14,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 21.43,
+            "0.15": 21.43,
+            "0.20": 21.43
+          },
+          "ref_clean_rescues_available_encounters": 1,
+          "common_clean_regret_vs_ref_n": 13,
+          "common_clean_mean_regret_vs_ref_s": 0.1025,
+          "common_clean_max_regret_vs_ref_s": 1.267,
+          "material_headroom_ge_0_20s_distinct_matches": 2,
+          "material_headroom_examples": [
+            {
+              "encounter_id": "s2b_s2b_dev_highland_dry_56fd01d6",
+              "match_id": "56fd01d6-65a3-4633-948c-ad8cae94abe9",
+              "track": "highland",
+              "grip_bucket": "dry",
+              "selector_choice": "PASS_RIGHT",
+              "ref_action": "PASS_LEFT",
+              "regret_s": 1.267
+            }
+          ]
+        },
+        "OUTSIDE_RULE": {
+          "n_encounters": 14,
+          "n_runs_R1_R2": 28,
+          "clean_gates": 27,
+          "clean_gate_pct": 96.43,
+          "clean_passes": 3,
+          "ego_contacts": 1,
+          "opp_only_contacts": 0,
+          "walls": 0,
+          "off_track": 0,
+          "timeouts": 0,
+          "initial_shield_rejections": 0,
+          "dynamic_aborts_runs": 2,
+          "requested_action_dist": {
+            "PASS_RIGHT": 3,
+            "FOLLOW": 9,
+            "PASS_LEFT": 2
+          },
+          "accepted_macro_dist": {
+            "PASS_RIGHT": 3,
+            "FOLLOW": 9,
+            "PASS_LEFT": 2
+          },
+          "eligible_oracle_n": 14,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 92.86,
+            "0.15": 92.86,
+            "0.20": 92.86
+          },
+          "ref_clean_rescues_available_encounters": 1,
+          "common_clean_regret_vs_ref_n": 13,
+          "common_clean_mean_regret_vs_ref_s": 0.0076,
+          "common_clean_max_regret_vs_ref_s": 0.1,
+          "material_headroom_ge_0_20s_distinct_matches": 1,
+          "material_headroom_examples": []
+        },
+        "KINEMATIC_RULE": {
+          "n_encounters": 14,
+          "n_runs_R1_R2": 28,
+          "clean_gates": 27,
+          "clean_gate_pct": 96.43,
+          "clean_passes": 3,
+          "ego_contacts": 1,
+          "opp_only_contacts": 0,
+          "walls": 0,
+          "off_track": 0,
+          "timeouts": 0,
+          "initial_shield_rejections": 0,
+          "dynamic_aborts_runs": 2,
+          "requested_action_dist": {
+            "PASS_RIGHT": 3,
+            "FOLLOW": 9,
+            "PASS_LEFT": 2
+          },
+          "accepted_macro_dist": {
+            "PASS_RIGHT": 3,
+            "FOLLOW": 9,
+            "PASS_LEFT": 2
+          },
+          "eligible_oracle_n": 14,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 85.71,
+            "0.15": 85.71,
+            "0.20": 85.71
+          },
+          "ref_clean_rescues_available_encounters": 1,
+          "common_clean_regret_vs_ref_n": 13,
+          "common_clean_mean_regret_vs_ref_s": 0.0243,
+          "common_clean_max_regret_vs_ref_s": 0.317,
+          "material_headroom_ge_0_20s_distinct_matches": 2,
+          "material_headroom_examples": [
+            {
+              "encounter_id": "s2b_s2b_dev_crossover_dry_7ed0b129",
+              "match_id": "7ed0b129-f67d-45aa-8a7c-99ba437e045a",
+              "track": "crossover",
+              "grip_bucket": "dry",
+              "selector_choice": "PASS_LEFT",
+              "ref_action": "FOLLOW",
+              "regret_s": 0.317
+            }
+          ]
+        }
+      }
+    },
+    "s2b_cal": {
+      "n_encounters": 8,
+      "cells_covered": [
+        "crossover:damp_var",
+        "crossover:wet_sat",
+        "highland:damp_var",
+        "highland:wet_sat",
+        "parkland:damp_var",
+        "parkland:wet_sat"
+      ],
+      "nonempty_target_n": 7,
+      "empty_target_categories": {
+        "all_fail_both_R1_and_R2": 1
+      },
+      "acceptable_set_size_dist_eps_0_15": {
+        "0": 1,
+        "1": 6,
+        "3": 1
+      },
+      "best_of_three_action_dist": {
+        "FOLLOW": 6,
+        "PASS_LEFT": 1
+      },
+      "r1_r2_best_action_disagreement_n": 1,
+      "initial_rejection_counts": {
+        "PASS_LEFT": 6,
+        "PASS_RIGHT": 4,
+        "both_PASS_rejected": 4
+      },
+      "policies": {
+        "FOLLOW": {
+          "n_encounters": 8,
+          "n_runs_R1_R2": 16,
+          "clean_gates": 14,
+          "clean_gate_pct": 87.5,
+          "clean_passes": 0,
+          "ego_contacts": 1,
+          "opp_only_contacts": 1,
+          "walls": 1,
+          "off_track": 1,
+          "timeouts": 0,
+          "initial_shield_rejections": 0,
+          "dynamic_aborts_runs": 0,
+          "requested_action_dist": {
+            "FOLLOW": 8
+          },
+          "accepted_macro_dist": {
+            "FOLLOW": 8
+          },
+          "eligible_oracle_n": 7,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 100.0,
+            "0.15": 100.0,
+            "0.20": 100.0
+          },
+          "ref_clean_rescues_available_encounters": 0,
+          "common_clean_regret_vs_ref_n": 7,
+          "common_clean_mean_regret_vs_ref_s": 0.0046,
+          "common_clean_max_regret_vs_ref_s": 0.033,
+          "material_headroom_ge_0_20s_distinct_matches": 0,
+          "material_headroom_examples": []
+        },
+        "PASS_LEFT": {
+          "n_encounters": 8,
+          "n_runs_R1_R2": 16,
+          "clean_gates": 14,
+          "clean_gate_pct": 87.5,
+          "clean_passes": 0,
+          "ego_contacts": 1,
+          "opp_only_contacts": 1,
+          "walls": 1,
+          "off_track": 1,
+          "timeouts": 0,
+          "initial_shield_rejections": 6,
+          "dynamic_aborts_runs": 4,
+          "requested_action_dist": {
+            "PASS_LEFT": 8
+          },
+          "accepted_macro_dist": {
+            "FOLLOW": 6,
+            "PASS_LEFT": 2
+          },
+          "eligible_oracle_n": 7,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 14.29,
+            "0.15": 14.29,
+            "0.20": 14.29
+          },
+          "ref_clean_rescues_available_encounters": 0,
+          "common_clean_regret_vs_ref_n": 7,
+          "common_clean_mean_regret_vs_ref_s": 0.0761,
+          "common_clean_max_regret_vs_ref_s": 0.533,
+          "material_headroom_ge_0_20s_distinct_matches": 1,
+          "material_headroom_examples": [
+            {
+              "encounter_id": "s2b_s2b_cal_highland_wet_sat_3cea51f3",
+              "match_id": "3cea51f3-3140-4074-9870-1c044239ad24",
+              "track": "highland",
+              "grip_bucket": "wet_sat",
+              "selector_choice": "PASS_LEFT",
+              "ref_action": "FOLLOW",
+              "regret_s": 0.533
+            }
+          ]
+        },
+        "PASS_RIGHT": {
+          "n_encounters": 8,
+          "n_runs_R1_R2": 16,
+          "clean_gates": 13,
+          "clean_gate_pct": 81.25,
+          "clean_passes": 0,
+          "ego_contacts": 2,
+          "opp_only_contacts": 1,
+          "walls": 1,
+          "off_track": 1,
+          "timeouts": 0,
+          "initial_shield_rejections": 4,
+          "dynamic_aborts_runs": 7,
+          "requested_action_dist": {
+            "PASS_RIGHT": 8
+          },
+          "accepted_macro_dist": {
+            "PASS_RIGHT": 4,
+            "FOLLOW": 4
+          },
+          "eligible_oracle_n": 7,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 14.29,
+            "0.15": 14.29,
+            "0.20": 14.29
+          },
+          "ref_clean_rescues_available_encounters": 1,
+          "common_clean_regret_vs_ref_n": 6,
+          "common_clean_mean_regret_vs_ref_s": 0.1415,
+          "common_clean_max_regret_vs_ref_s": 0.533,
+          "material_headroom_ge_0_20s_distinct_matches": 3,
+          "material_headroom_examples": [
+            {
+              "encounter_id": "s2b_s2b_cal_highland_wet_sat_3cea51f3",
+              "match_id": "3cea51f3-3140-4074-9870-1c044239ad24",
+              "track": "highland",
+              "grip_bucket": "wet_sat",
+              "selector_choice": "PASS_RIGHT",
+              "ref_action": "FOLLOW",
+              "regret_s": 0.533
+            },
+            {
+              "encounter_id": "s2b_s2b_cal_parkland_damp_var_46346643",
+              "match_id": "46346643-de09-478e-a1e3-7b0f8b36a5b1",
+              "track": "parkland",
+              "grip_bucket": "damp_var",
+              "selector_choice": "PASS_RIGHT",
+              "ref_action": "FOLLOW",
+              "regret_s": 0.216
+            }
+          ]
+        },
+        "OUTSIDE_RULE": {
+          "n_encounters": 8,
+          "n_runs_R1_R2": 16,
+          "clean_gates": 14,
+          "clean_gate_pct": 87.5,
+          "clean_passes": 0,
+          "ego_contacts": 1,
+          "opp_only_contacts": 1,
+          "walls": 1,
+          "off_track": 1,
+          "timeouts": 0,
+          "initial_shield_rejections": 0,
+          "dynamic_aborts_runs": 6,
+          "requested_action_dist": {
+            "FOLLOW": 5,
+            "PASS_LEFT": 2,
+            "PASS_RIGHT": 1
+          },
+          "accepted_macro_dist": {
+            "FOLLOW": 5,
+            "PASS_LEFT": 2,
+            "PASS_RIGHT": 1
+          },
+          "eligible_oracle_n": 7,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 71.43,
+            "0.15": 71.43,
+            "0.20": 71.43
+          },
+          "ref_clean_rescues_available_encounters": 0,
+          "common_clean_regret_vs_ref_n": 7,
+          "common_clean_mean_regret_vs_ref_s": 0.1071,
+          "common_clean_max_regret_vs_ref_s": 0.533,
+          "material_headroom_ge_0_20s_distinct_matches": 2,
+          "material_headroom_examples": [
+            {
+              "encounter_id": "s2b_s2b_cal_highland_wet_sat_3cea51f3",
+              "match_id": "3cea51f3-3140-4074-9870-1c044239ad24",
+              "track": "highland",
+              "grip_bucket": "wet_sat",
+              "selector_choice": "PASS_LEFT",
+              "ref_action": "FOLLOW",
+              "regret_s": 0.533
+            },
+            {
+              "encounter_id": "s2b_s2b_cal_parkland_damp_var_46346643",
+              "match_id": "46346643-de09-478e-a1e3-7b0f8b36a5b1",
+              "track": "parkland",
+              "grip_bucket": "damp_var",
+              "selector_choice": "PASS_RIGHT",
+              "ref_action": "FOLLOW",
+              "regret_s": 0.216
+            }
+          ]
+        },
+        "KINEMATIC_RULE": {
+          "n_encounters": 8,
+          "n_runs_R1_R2": 16,
+          "clean_gates": 13,
+          "clean_gate_pct": 81.25,
+          "clean_passes": 0,
+          "ego_contacts": 2,
+          "opp_only_contacts": 1,
+          "walls": 1,
+          "off_track": 1,
+          "timeouts": 0,
+          "initial_shield_rejections": 0,
+          "dynamic_aborts_runs": 3,
+          "requested_action_dist": {
+            "PASS_RIGHT": 1,
+            "FOLLOW": 6,
+            "PASS_LEFT": 1
+          },
+          "accepted_macro_dist": {
+            "PASS_RIGHT": 1,
+            "FOLLOW": 6,
+            "PASS_LEFT": 1
+          },
+          "eligible_oracle_n": 7,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 71.43,
+            "0.15": 71.43,
+            "0.20": 71.43
+          },
+          "ref_clean_rescues_available_encounters": 1,
+          "common_clean_regret_vs_ref_n": 6,
+          "common_clean_mean_regret_vs_ref_s": 0.0943,
+          "common_clean_max_regret_vs_ref_s": 0.533,
+          "material_headroom_ge_0_20s_distinct_matches": 2,
+          "material_headroom_examples": [
+            {
+              "encounter_id": "s2b_s2b_cal_highland_wet_sat_3cea51f3",
+              "match_id": "3cea51f3-3140-4074-9870-1c044239ad24",
+              "track": "highland",
+              "grip_bucket": "wet_sat",
+              "selector_choice": "PASS_LEFT",
+              "ref_action": "FOLLOW",
+              "regret_s": 0.533
+            }
+          ]
+        }
+      }
+    },
+    "s2b_diagnostic_eval": {
+      "n_encounters": 9,
+      "cells_covered": [
+        "crossover:damp_var",
+        "highland:damp_var",
+        "highland:wet_sat",
+        "parkland:damp_var",
+        "parkland:dry",
+        "parkland:wet_sat"
+      ],
+      "nonempty_target_n": 9,
+      "empty_target_categories": {},
+      "acceptable_set_size_dist_eps_0_15": {
+        "1": 7,
+        "2": 2
+      },
+      "best_of_three_action_dist": {
+        "FOLLOW": 4,
+        "PASS_LEFT": 4,
+        "PASS_RIGHT": 1
+      },
+      "r1_r2_best_action_disagreement_n": 1,
+      "initial_rejection_counts": {
+        "PASS_LEFT": 3,
+        "PASS_RIGHT": 5,
+        "both_PASS_rejected": 3
+      },
+      "policies": {
+        "FOLLOW": {
+          "n_encounters": 9,
+          "n_runs_R1_R2": 18,
+          "clean_gates": 18,
+          "clean_gate_pct": 100.0,
+          "clean_passes": 0,
+          "ego_contacts": 0,
+          "opp_only_contacts": 0,
+          "walls": 0,
+          "off_track": 0,
+          "timeouts": 0,
+          "initial_shield_rejections": 0,
+          "dynamic_aborts_runs": 0,
+          "requested_action_dist": {
+            "FOLLOW": 9
+          },
+          "accepted_macro_dist": {
+            "FOLLOW": 9
+          },
+          "eligible_oracle_n": 9,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 55.56,
+            "0.15": 66.67,
+            "0.20": 66.67
+          },
+          "ref_clean_rescues_available_encounters": 0,
+          "common_clean_regret_vs_ref_n": 9,
+          "common_clean_mean_regret_vs_ref_s": 0.3184,
+          "common_clean_max_regret_vs_ref_s": 1.4,
+          "material_headroom_ge_0_20s_distinct_matches": 3,
+          "material_headroom_examples": [
+            {
+              "encounter_id": "s2b_s2b_diagnostic_eval_highland_damp_var_55c8cf76",
+              "match_id": "55c8cf76-4b67-4ac2-9c32-72e1088d553e",
+              "track": "highland",
+              "grip_bucket": "damp_var",
+              "selector_choice": "FOLLOW",
+              "ref_action": "PASS_LEFT",
+              "regret_s": 1.0
+            },
+            {
+              "encounter_id": "s2b_s2b_diagnostic_eval_highland_damp_var_90db9d34",
+              "match_id": "90db9d34-18b5-43e2-b339-1427c373b4cf",
+              "track": "highland",
+              "grip_bucket": "damp_var",
+              "selector_choice": "FOLLOW",
+              "ref_action": "PASS_LEFT",
+              "regret_s": 1.4
+            },
+            {
+              "encounter_id": "s2b_s2b_diagnostic_eval_parkland_damp_var_8034bff7",
+              "match_id": "8034bff7-8311-4c7e-97f5-439cd850299a",
+              "track": "parkland",
+              "grip_bucket": "damp_var",
+              "selector_choice": "FOLLOW",
+              "ref_action": "PASS_LEFT",
+              "regret_s": 0.267
+            }
+          ]
+        },
+        "PASS_LEFT": {
+          "n_encounters": 9,
+          "n_runs_R1_R2": 18,
+          "clean_gates": 18,
+          "clean_gate_pct": 100.0,
+          "clean_passes": 3,
+          "ego_contacts": 0,
+          "opp_only_contacts": 0,
+          "walls": 0,
+          "off_track": 0,
+          "timeouts": 0,
+          "initial_shield_rejections": 3,
+          "dynamic_aborts_runs": 5,
+          "requested_action_dist": {
+            "PASS_LEFT": 9
+          },
+          "accepted_macro_dist": {
+            "FOLLOW": 3,
+            "PASS_LEFT": 6
+          },
+          "eligible_oracle_n": 9,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 44.44,
+            "0.15": 44.44,
+            "0.20": 55.56
+          },
+          "ref_clean_rescues_available_encounters": 0,
+          "common_clean_regret_vs_ref_n": 9,
+          "common_clean_mean_regret_vs_ref_s": 0.0481,
+          "common_clean_max_regret_vs_ref_s": 0.234,
+          "material_headroom_ge_0_20s_distinct_matches": 1,
+          "material_headroom_examples": [
+            {
+              "encounter_id": "s2b_s2b_diagnostic_eval_parkland_dry_84d0c4ec",
+              "match_id": "84d0c4ec-64a5-46f2-aef0-e0d1a75cbf32",
+              "track": "parkland",
+              "grip_bucket": "dry",
+              "selector_choice": "PASS_LEFT",
+              "ref_action": "PASS_RIGHT",
+              "regret_s": 0.234
+            }
+          ]
+        },
+        "PASS_RIGHT": {
+          "n_encounters": 9,
+          "n_runs_R1_R2": 18,
+          "clean_gates": 18,
+          "clean_gate_pct": 100.0,
+          "clean_passes": 0,
+          "ego_contacts": 0,
+          "opp_only_contacts": 0,
+          "walls": 0,
+          "off_track": 0,
+          "timeouts": 0,
+          "initial_shield_rejections": 5,
+          "dynamic_aborts_runs": 8,
+          "requested_action_dist": {
+            "PASS_RIGHT": 9
+          },
+          "accepted_macro_dist": {
+            "FOLLOW": 5,
+            "PASS_RIGHT": 4
+          },
+          "eligible_oracle_n": 9,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 11.11,
+            "0.15": 11.11,
+            "0.20": 22.22
+          },
+          "ref_clean_rescues_available_encounters": 0,
+          "common_clean_regret_vs_ref_n": 9,
+          "common_clean_mean_regret_vs_ref_s": 0.374,
+          "common_clean_max_regret_vs_ref_s": 1.4,
+          "material_headroom_ge_0_20s_distinct_matches": 3,
+          "material_headroom_examples": [
+            {
+              "encounter_id": "s2b_s2b_diagnostic_eval_highland_damp_var_55c8cf76",
+              "match_id": "55c8cf76-4b67-4ac2-9c32-72e1088d553e",
+              "track": "highland",
+              "grip_bucket": "damp_var",
+              "selector_choice": "PASS_RIGHT",
+              "ref_action": "PASS_LEFT",
+              "regret_s": 1.333
+            },
+            {
+              "encounter_id": "s2b_s2b_diagnostic_eval_highland_damp_var_90db9d34",
+              "match_id": "90db9d34-18b5-43e2-b339-1427c373b4cf",
+              "track": "highland",
+              "grip_bucket": "damp_var",
+              "selector_choice": "PASS_RIGHT",
+              "ref_action": "PASS_LEFT",
+              "regret_s": 1.4
+            },
+            {
+              "encounter_id": "s2b_s2b_diagnostic_eval_parkland_damp_var_8034bff7",
+              "match_id": "8034bff7-8311-4c7e-97f5-439cd850299a",
+              "track": "parkland",
+              "grip_bucket": "damp_var",
+              "selector_choice": "PASS_RIGHT",
+              "ref_action": "PASS_LEFT",
+              "regret_s": 0.467
+            }
+          ]
+        },
+        "OUTSIDE_RULE": {
+          "n_encounters": 9,
+          "n_runs_R1_R2": 18,
+          "clean_gates": 18,
+          "clean_gate_pct": 100.0,
+          "clean_passes": 2,
+          "ego_contacts": 0,
+          "opp_only_contacts": 0,
+          "walls": 0,
+          "off_track": 0,
+          "timeouts": 0,
+          "initial_shield_rejections": 0,
+          "dynamic_aborts_runs": 4,
+          "requested_action_dist": {
+            "FOLLOW": 4,
+            "PASS_LEFT": 4,
+            "PASS_RIGHT": 1
+          },
+          "accepted_macro_dist": {
+            "FOLLOW": 4,
+            "PASS_LEFT": 4,
+            "PASS_RIGHT": 1
+          },
+          "eligible_oracle_n": 9,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 100.0,
+            "0.15": 100.0,
+            "0.20": 100.0
+          },
+          "ref_clean_rescues_available_encounters": 0,
+          "common_clean_regret_vs_ref_n": 9,
+          "common_clean_mean_regret_vs_ref_s": -0.0,
+          "common_clean_max_regret_vs_ref_s": 0.0,
+          "material_headroom_ge_0_20s_distinct_matches": 0,
+          "material_headroom_examples": []
+        },
+        "KINEMATIC_RULE": {
+          "n_encounters": 9,
+          "n_runs_R1_R2": 18,
+          "clean_gates": 18,
+          "clean_gate_pct": 100.0,
+          "clean_passes": 3,
+          "ego_contacts": 0,
+          "opp_only_contacts": 0,
+          "walls": 0,
+          "off_track": 0,
+          "timeouts": 0,
+          "initial_shield_rejections": 0,
+          "dynamic_aborts_runs": 3,
+          "requested_action_dist": {
+            "FOLLOW": 4,
+            "PASS_LEFT": 5
+          },
+          "accepted_macro_dist": {
+            "FOLLOW": 4,
+            "PASS_LEFT": 5
+          },
+          "eligible_oracle_n": 9,
+          "conditional_acceptable_acc_pct": {
+            "0.10": 77.78,
+            "0.15": 88.89,
+            "0.20": 100.0
+          },
+          "ref_clean_rescues_available_encounters": 0,
+          "common_clean_regret_vs_ref_n": 9,
+          "common_clean_mean_regret_vs_ref_s": 0.037,
+          "common_clean_max_regret_vs_ref_s": 0.199,
+          "material_headroom_ge_0_20s_distinct_matches": 0,
+          "material_headroom_examples": []
+        }
+      }
+    }
+  }
+}

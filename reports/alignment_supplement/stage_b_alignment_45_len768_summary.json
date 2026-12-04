@@ -1,0 +1,863 @@
+{
+  "protocol": "Post_Hoc_Stage_B_Alignment_45_Qwen_MaxLength_768_Sensitivity",
+  "label": "Post-hoc paired sensitivity analysis comparing max_length=768 vs frozen primary max_length=512 for Raw Qwen Base and M2 Ops Qwen LoRA on seeds 3501..3505 (N=45, pits_enabled=False).",
+  "generated_at_utc": "2026-12-03T04:29:26.376438+00:00",
+  "schema_version": "racing_engineer_v1",
+  "action_spec_hash": "a65f275a8fff3740",
+  "driver_weights": "jev_rl_v7.mapdata.npz",
+  "pits_enabled": false,
+  "seeds": [
+    3501,
+    3502,
+    3503,
+    3504,
+    3505
+  ],
+  "n_scenarios": 45,
+  "max_length_primary": 512,
+  "max_length_sensitivity": 768,
+  "total_wall_s": 816.3,
+  "models": {
+    "raw_qwen_base": {
+      "meta_512": {
+        "wall_s": 531.1,
+        "decision_calls_measured": 217,
+        "latency_p50_ms": 2017.6,
+        "latency_p95_ms": 3463.4,
+        "truncated_calls": 172
+      },
+      "meta_768": {
+        "wall_s": 743.4,
+        "decision_calls_measured": 176,
+        "latency_p50_ms": 3626.15,
+        "latency_p95_ms": 4217.05,
+        "max_length": 768,
+        "total_calls": 176,
+        "truncated_calls": 0,
+        "all_options_survived_calls": 176,
+        "answer_cue_survived_calls": 176,
+        "tokens_by_kind": {
+          "build": {
+            "calls": 45,
+            "min_tokens": 493,
+            "max_tokens": 495
+          },
+          "pace": {
+            "calls": 131,
+            "min_tokens": 534,
+            "max_tokens": 543
+          }
+        }
+      },
+      "summary_512": {
+        "n": 45,
+        "finishes": 37,
+        "completion_rate_pct": 82.22,
+        "mean_time_finishers_s": 630.07,
+        "pits_total": 0,
+        "delegated_calls": 0,
+        "illegal_proposed": 0,
+        "build_counts": {
+          "dry_low_drag": 45
+        },
+        "mode_counts": {
+          "conserve_tyres": 150,
+          "wet_caution": 21,
+          "push_max": 1
+        },
+        "failure_status_counts": {
+          "3": 3,
+          "5": 5
+        }
+      },
+      "summary_768": {
+        "n": 45,
+        "finishes": 26,
+        "completion_rate_pct": 57.78,
+        "mean_time_finishers_s": 633.97,
+        "pits_total": 0,
+        "delegated_calls": 0,
+        "illegal_proposed": 0,
+        "build_counts": {
+          "dry_low_drag": 45
+        },
+        "mode_counts": {
+          "push_max": 131
+        },
+        "failure_status_counts": {
+          "5": 19
+        }
+      },
+      "paired_768_vs_512": {
+        "both_finish": 23,
+        "only_768_finish": 3,
+        "only_512_finish": 14,
+        "both_fail": 5,
+        "mcnemar_two_sided_p": 0.012726,
+        "completion_diff_pp_768_minus_512": -24.44,
+        "comp_ci95_2sided_pp": [
+          -33.33,
+          -15.56
+        ],
+        "common_finishers_n": 23,
+        "mean_paired_delta_s_768_minus_512": -15.241,
+        "median_paired_delta_s_768_minus_512": -14.463,
+        "time_ci95_2sided_s": [
+          -17.147,
+          -13.627
+        ],
+        "build_identical_scenarios": 45,
+        "mode_history_identical_scenarios": 0,
+        "lap1_pace_identical_scenarios": 0,
+        "lap1_pace_transitions": {
+          "conserve_tyres->push_max": 45
+        },
+        "discordant_completion_scenarios": [
+          {
+            "scenario_id": "crossover_saturated_s3502",
+            "track": "crossover",
+            "weather_regime": "Saturated",
+            "fin_512": false,
+            "fin_768": true,
+            "time_512": null,
+            "time_768": 636.6328,
+            "build_512": "dry_low_drag",
+            "build_768": "dry_low_drag",
+            "modes_512": [
+              "conserve_tyres",
+              "conserve_tyres",
+              "conserve_tyres",
+              "conserve_tyres"
+            ],
+            "modes_768": [
+              "push_max",
+              "push_max",
+              "push_max",
+              "push_max"
+            ]
+          },
+          {
+            "scenario_id": "crossover_saturated_s3503",
+            "track": "crossover",
+            "weather_regime": "Saturated",
+            "fin_512": false,
+            "fin_768": true,
+            "time_512": null,
+            "time_768": 643.9977,
+            "build_512": "dry_low_drag",
+            "build_768": "dry_low_drag",
+            "modes_512": [
+              "conserve_tyres",
+              "conserve_tyres",
+              "conserve_tyres",
+              "conserve_tyres"
+            ],
+            "modes_768": [
+              "push_max",
+              "push_max",
+              "push_max",
+              "push_max"
+            ]
+          },
+          {
+            "scenario_id": "crossover_saturated_s3505",
+            "track": "crossover",
+            "weather_regime": "Saturated",
+            "fin_512": false,
+            "fin_768": true,
+            "time_512": null,
+            "time_768": 649.7963,
+            "build_512": "dry_low_drag",
+            "build_768": "dry_low_drag",
+            "modes_512": [
+              "conserve_tyres",
+              "conserve_tyres",
+              "conserve_tyres",
+              "conserve_tyres"
+            ],
+            "modes_768": [
+              "push_max",
+              "push_max",
+              "push_max",
+              "push_max"
+            ]
+          },
+          {
+            "scenario_id": "highland_dry_s3502",
+            "track": "highland",
+            "weather_regime": "Dry",
+            "fin_512": true,
+            "fin_768": false,
+            "time_512": 662.1599,
+            "time_768": null,
+            "build_512": "dry_low_drag",
+            "build_768": "dry_low_drag",
+            "modes_512": [
+              "conserve_tyres",
+              "conserve_tyres",
+              "conserve_tyres",
+              "conserve_tyres"
+            ],
+            "modes_768": [
+              "push_max",
+              "push_max"
+            ]
+          },
+          {
+            "scenario_id": "highland_dry_s3504",
+            "track": "highland",
+            "weather_regime": "Dry",
+            "fin_512": true,
+            "fin_768": false,
+            "time_512": 675.5233,
+            "time_768": null,
+            "build_512": "dry_low_drag",
+            "build_768": "dry_low_drag",
+            "modes_512": [
+              "conserve_tyres",
+              "wet_caution",
+              "conserve_tyres",
+              "conserve_tyres"
+            ],
+            "modes_768": [
+              "push_max"
+            ]
+          },
+          {
+            "scenario_id": "highland_dry_s3505",
+            "track": "highland",
+            "weather_regime": "Dry",
+            "fin_512": true,
+            "fin_768": false,
+            "time_512": 660.1271,
+            "time_768": null,
+            "build_512": "dry_low_drag",
+            "build_768": "dry_low_drag",
+            "modes_512": [
+              "conserve_tyres",
+              "conserve_tyres",
+              "conserve_tyres",
+              "conserve_tyres"
+            ],
+            "modes_768": [
+              "push_max",
+              "push_max"
+            ]
+          },
+          {
+            "scenario_id": "highland_wetting_s3501",
+            "track": "highland",
+            "weather_regime": "Wetting",
+            "fin_512": true,
+            "fin_768": false,
+            "time_512": 709.4484,
+            "time_768": null,
+            "build_512": "dry_low_drag",
+            "build_768": "dry_low_drag",
+            "modes_512": [
+              "conserve_tyres",
+              "conserve_tyres",
+              "wet_caution",
+              "wet_caution"
+            ],
+            "modes_768": [
+              "push_max",
+              "push_max"
+            ]
+          },
+          {
+            "scenario_id": "highland_wetting_s3503",
+            "track": "highland",
+            "weather_regime": "Wetting",
+            "fin_512": true,
+            "fin_768": false,
+            "time_512": 714.1805,
+            "time_768": null,
+            "build_512": "dry_low_drag",
+            "build_768": "dry_low_drag",
+            "modes_512": [
+              "conserve_tyres",
+              "wet_caution",
+              "wet_caution",
+              "wet_caution"
+            ],
+            "modes_768": [
+              "push_max"
+            ]
+          },
+          {
+            "scenario_id": "highland_wetting_s3505",
+            "track": "highland",
+            "weather_regime": "Wetting",
+            "fin_512": true,
+            "fin_768": false,
+            "time_512": 730.11,
+            "time_768": null,
+            "build_512": "dry_low_drag",
+            "build_768": "dry_low_drag",
+            "modes_512": [
+              "conserve_tyres",
+              "wet_caution",
+              "wet_caution",
+              "wet_caution"
+            ],
+            "modes_768": [
+              "push_max",
+              "push_max"
+            ]
+          },
+          {
+            "scenario_id": "parkland_saturated_s3502",
+            "track": "parkland",
+            "weather_regime": "Saturated",
+            "fin_512": true,
+            "fin_768": false,
+            "time_512": 547.9211,
+            "time_768": null,
+            "build_512": "dry_low_drag",
+            "build_768": "dry_low_drag",
+            "modes_512": [
+              "conserve_tyres",
+              "conserve_tyres",
+              "conserve_tyres",
+              "conserve_tyres"
+            ],
+            "modes_768": [
+              "push_max",
+              "push_max",
+              "push_max"
+            ]
+          },
+          {
+            "scenario_id": "parkland_saturated_s3504",
+            "track": "parkland",
+            "weather_regime": "Saturated",
+            "fin_512": true,
+            "fin_768": false,
+            "time_512": 541.8893,
+            "time_768": null,
+            "build_512": "dry_low_drag",
+            "build_768": "dry_low_drag",
+            "modes_512": [
+              "conserve_tyres",
+              "conserve_tyres",
+              "conserve_tyres",
+              "conserve_tyres"
+            ],
+            "modes_768": [
+              "push_max",
+              "push_max"
+            ]
+          },
+          {
+            "scenario_id": "parkland_saturated_s3505",
+            "track": "parkland",
+            "weather_regime": "Saturated",
+            "fin_512": true,
+            "fin_768": false,
+            "time_512": 549.8207,
+            "time_768": null,
+            "build_512": "dry_low_drag",
+            "build_768": "dry_low_drag",
+            "modes_512": [
+              "conserve_tyres",
+              "conserve_tyres",
+              "conserve_tyres",
+              "conserve_tyres"
+            ],
+            "modes_768": [
+              "push_max"
+            ]
+          },
+          {
+            "scenario_id": "parkland_wetting_s3501",
+            "track": "parkland",
+            "weather_regime": "Wetting",
+            "fin_512": true,
+            "fin_768": false,
+            "time_512": 514.396,
+            "time_768": null,
+            "build_512": "dry_low_drag",
+            "build_768": "dry_low_drag",
+            "modes_512": [
+              "conserve_tyres",
+              "conserve_tyres",
+              "wet_caution",
+              "wet_caution"
+            ],
+            "modes_768": [
+              "push_max"
+            ]
+          },
+          {
+            "scenario_id": "parkland_wetting_s3502",
+            "track": "parkland",
+            "weather_regime": "Wetting",
+            "fin_512": true,
+            "fin_768": false,
+            "time_512": 530.9919,
+            "time_768": null,
+            "build_512": "dry_low_drag",
+            "build_768": "dry_low_drag",
+            "modes_512": [
+              "conserve_tyres",
+              "conserve_tyres",
+              "wet_caution",
+              "wet_caution"
+            ],
+            "modes_768": [
+              "push_max"
+            ]
+          },
+          {
+            "scenario_id": "parkland_wetting_s3503",
+            "track": "parkland",
+            "weather_regime": "Wetting",
+            "fin_512": true,
+            "fin_768": false,
+            "time_512": 528.3593,
+            "time_768": null,
+            "build_512": "dry_low_drag",
+            "build_768": "dry_low_drag",
+            "modes_512": [
+              "conserve_tyres",
+              "wet_caution",
+              "conserve_tyres",
+              "conserve_tyres"
+            ],
+            "modes_768": [
+              "push_max"
+            ]
+          },
+          {
+            "scenario_id": "parkland_wetting_s3504",
+            "track": "parkland",
+            "weather_regime": "Wetting",
+            "fin_512": true,
+            "fin_768": false,
+            "time_512": 512.5631,
+            "time_768": null,
+            "build_512": "dry_low_drag",
+            "build_768": "dry_low_drag",
+            "modes_512": [
+              "conserve_tyres",
+              "conserve_tyres",
+              "wet_caution",
+              "wet_caution"
+            ],
+            "modes_768": [
+              "push_max",
+              "push_max"
+            ]
+          },
+          {
+            "scenario_id": "parkland_wetting_s3505",
+            "track": "parkland",
+            "weather_regime": "Wetting",
+            "fin_512": true,
+            "fin_768": false,
+            "time_512": 532.025,
+            "time_768": null,
+            "build_512": "dry_low_drag",
+            "build_768": "dry_low_drag",
+            "modes_512": [
+              "conserve_tyres",
+              "wet_caution",
+              "conserve_tyres",
+              "conserve_tyres"
+            ],
+            "modes_768": [
+              "push_max"
+            ]
+          }
+        ]
+      },
+      "len768_vs_driver_only": {
+        "n": 45,
+        "paired_outcomes": {
+          "both_finish": 26,
+          "rescue": 0,
+          "regression": 15,
+          "both_fail": 4
+        },
+        "completion_diff_pp": -33.33,
+        "comp_ci95_2sided_pp": [
+          -42.22,
+          -24.44
+        ],
+        "common_finishers_n": 26,
+        "mean_paired_delta_s": -3.826,
+        "median_paired_delta_s": -2.2,
+        "time_ci95_2sided_s": [
+          -5.872,
+          -2.103
+        ],
+        "wtl_0_5s": {
+          "wins": 17,
+          "ties_finished": 3,
+          "ties_both_failed": 4,
+          "losses": 21
+        }
+      },
+      "len768_vs_track_rule": {
+        "n": 45,
+        "paired_outcomes": {
+          "both_finish": 26,
+          "rescue": 0,
+          "regression": 14,
+          "both_fail": 5
+        },
+        "completion_diff_pp": -31.11,
+        "comp_ci95_2sided_pp": [
+          -40.0,
+          -22.22
+        ],
+        "common_finishers_n": 26,
+        "mean_paired_delta_s": 7.999,
+        "median_paired_delta_s": 8.081,
+        "time_ci95_2sided_s": [
+          7.172,
+          8.78
+        ],
+        "wtl_0_5s": {
+          "wins": 0,
+          "ties_finished": 0,
+          "ties_both_failed": 5,
+          "losses": 40
+        }
+      }
+    },
+    "m2_qwen_ops_lora": {
+      "meta_512": {
+        "wall_s": 873.0,
+        "decision_calls_measured": 217,
+        "latency_p50_ms": 3563.23,
+        "latency_p95_ms": 3834.65,
+        "truncated_calls": 172
+      },
+      "meta_768": {
+        "wall_s": 815.4,
+        "decision_calls_measured": 207,
+        "latency_p50_ms": 3594.91,
+        "latency_p95_ms": 4282.61,
+        "max_length": 768,
+        "total_calls": 207,
+        "truncated_calls": 0,
+        "all_options_survived_calls": 207,
+        "answer_cue_survived_calls": 207,
+        "tokens_by_kind": {
+          "build": {
+            "calls": 45,
+            "min_tokens": 493,
+            "max_tokens": 495
+          },
+          "pace": {
+            "calls": 162,
+            "min_tokens": 534,
+            "max_tokens": 542
+          }
+        }
+      },
+      "summary_512": {
+        "n": 45,
+        "finishes": 38,
+        "completion_rate_pct": 84.44,
+        "mean_time_finishers_s": 626.06,
+        "pits_total": 0,
+        "delegated_calls": 0,
+        "illegal_proposed": 0,
+        "build_counts": {
+          "dry_low_drag": 45
+        },
+        "mode_counts": {
+          "conserve_tyres": 155,
+          "wet_caution": 11,
+          "balanced": 6
+        },
+        "failure_status_counts": {
+          "3": 3,
+          "5": 4
+        }
+      },
+      "summary_768": {
+        "n": 45,
+        "finishes": 37,
+        "completion_rate_pct": 82.22,
+        "mean_time_finishers_s": 631.53,
+        "pits_total": 0,
+        "delegated_calls": 0,
+        "illegal_proposed": 0,
+        "build_counts": {
+          "dry_low_drag": 45
+        },
+        "mode_counts": {
+          "balanced": 162
+        },
+        "failure_status_counts": {
+          "5": 8
+        }
+      },
+      "paired_768_vs_512": {
+        "both_finish": 34,
+        "only_768_finish": 3,
+        "only_512_finish": 4,
+        "both_fail": 4,
+        "mcnemar_two_sided_p": 1.0,
+        "completion_diff_pp_768_minus_512": -2.22,
+        "comp_ci95_2sided_pp": [
+          -11.11,
+          6.67
+        ],
+        "common_finishers_n": 34,
+        "mean_paired_delta_s_768_minus_512": -4.843,
+        "median_paired_delta_s_768_minus_512": -3.966,
+        "time_ci95_2sided_s": [
+          -5.809,
+          -3.808
+        ],
+        "build_identical_scenarios": 45,
+        "mode_history_identical_scenarios": 0,
+        "lap1_pace_identical_scenarios": 0,
+        "lap1_pace_transitions": {
+          "conserve_tyres->balanced": 45
+        },
+        "discordant_completion_scenarios": [
+          {
+            "scenario_id": "crossover_saturated_s3502",
+            "track": "crossover",
+            "weather_regime": "Saturated",
+            "fin_512": false,
+            "fin_768": true,
+            "time_512": null,
+            "time_768": 654.795,
+            "build_512": "dry_low_drag",
+            "build_768": "dry_low_drag",
+            "modes_512": [
+              "conserve_tyres",
+              "conserve_tyres",
+              "conserve_tyres",
+              "conserve_tyres"
+            ],
+            "modes_768": [
+              "balanced",
+              "balanced",
+              "balanced",
+              "balanced"
+            ]
+          },
+          {
+            "scenario_id": "crossover_saturated_s3503",
+            "track": "crossover",
+            "weather_regime": "Saturated",
+            "fin_512": false,
+            "fin_768": true,
+            "time_512": null,
+            "time_768": 655.1949,
+            "build_512": "dry_low_drag",
+            "build_768": "dry_low_drag",
+            "modes_512": [
+              "conserve_tyres",
+              "conserve_tyres",
+              "conserve_tyres",
+              "conserve_tyres"
+            ],
+            "modes_768": [
+              "balanced",
+              "balanced",
+              "balanced",
+              "balanced"
+            ]
+          },
+          {
+            "scenario_id": "crossover_saturated_s3505",
+            "track": "crossover",
+            "weather_regime": "Saturated",
+            "fin_512": false,
+            "fin_768": true,
+            "time_512": null,
+            "time_768": 662.7598,
+            "build_512": "dry_low_drag",
+            "build_768": "dry_low_drag",
+            "modes_512": [
+              "conserve_tyres",
+              "conserve_tyres",
+              "conserve_tyres",
+              "conserve_tyres"
+            ],
+            "modes_768": [
+              "balanced",
+              "balanced",
+              "balanced",
+              "balanced"
+            ]
+          },
+          {
+            "scenario_id": "highland_dry_s3504",
+            "track": "highland",
+            "weather_regime": "Dry",
+            "fin_512": true,
+            "fin_768": false,
+            "time_512": 675.5233,
+            "time_768": null,
+            "build_512": "dry_low_drag",
+            "build_768": "dry_low_drag",
+            "modes_512": [
+              "conserve_tyres",
+              "wet_caution",
+              "conserve_tyres",
+              "conserve_tyres"
+            ],
+            "modes_768": [
+              "balanced",
+              "balanced"
+            ]
+          },
+          {
+            "scenario_id": "parkland_dry_s3503",
+            "track": "parkland",
+            "weather_regime": "Dry",
+            "fin_512": true,
+            "fin_768": false,
+            "time_512": 495.7339,
+            "time_768": null,
+            "build_512": "dry_low_drag",
+            "build_768": "dry_low_drag",
+            "modes_512": [
+              "conserve_tyres",
+              "conserve_tyres",
+              "conserve_tyres",
+              "conserve_tyres"
+            ],
+            "modes_768": [
+              "balanced",
+              "balanced"
+            ]
+          },
+          {
+            "scenario_id": "parkland_wetting_s3503",
+            "track": "parkland",
+            "weather_regime": "Wetting",
+            "fin_512": true,
+            "fin_768": false,
+            "time_512": 528.3593,
+            "time_768": null,
+            "build_512": "dry_low_drag",
+            "build_768": "dry_low_drag",
+            "modes_512": [
+              "conserve_tyres",
+              "wet_caution",
+              "conserve_tyres",
+              "conserve_tyres"
+            ],
+            "modes_768": [
+              "balanced",
+              "balanced"
+            ]
+          },
+          {
+            "scenario_id": "parkland_wetting_s3505",
+            "track": "parkland",
+            "weather_regime": "Wetting",
+            "fin_512": true,
+            "fin_768": false,
+            "time_512": 532.025,
+            "time_768": null,
+            "build_512": "dry_low_drag",
+            "build_768": "dry_low_drag",
+            "modes_512": [
+              "conserve_tyres",
+              "wet_caution",
+              "conserve_tyres",
+              "conserve_tyres"
+            ],
+            "modes_768": [
+              "balanced",
+              "balanced"
+            ]
+          }
+        ]
+      },
+      "len768_vs_driver_only": {
+        "n": 45,
+        "paired_outcomes": {
+          "both_finish": 37,
+          "rescue": 0,
+          "regression": 4,
+          "both_fail": 4
+        },
+        "completion_diff_pp": -8.89,
+        "comp_ci95_2sided_pp": [
+          -17.78,
+          -2.22
+        ],
+        "common_finishers_n": 37,
+        "mean_paired_delta_s": 6.889,
+        "median_paired_delta_s": 7.432,
+        "time_ci95_2sided_s": [
+          5.789,
+          7.979
+        ],
+        "wtl_0_5s": {
+          "wins": 0,
+          "ties_finished": 0,
+          "ties_both_failed": 4,
+          "losses": 41
+        }
+      },
+      "len768_vs_track_rule": {
+        "n": 45,
+        "paired_outcomes": {
+          "both_finish": 37,
+          "rescue": 0,
+          "regression": 3,
+          "both_fail": 5
+        },
+        "completion_diff_pp": -6.67,
+        "comp_ci95_2sided_pp": [
+          -13.33,
+          0.0
+        ],
+        "common_finishers_n": 37,
+        "mean_paired_delta_s": 16.157,
+        "median_paired_delta_s": 16.396,
+        "time_ci95_2sided_s": [
+          15.501,
+          16.82
+        ],
+        "wtl_0_5s": {
+          "wins": 0,
+          "ties_finished": 0,
+          "ties_both_failed": 5,
+          "losses": 40
+        }
+      }
+    }
+  },
+  "m2_ops_vs_raw_base_at_768": {
+    "n": 45,
+    "paired_outcomes": {
+      "both_finish": 26,
+      "rescue": 11,
+      "regression": 0,
+      "both_fail": 8
+    },
+    "completion_diff_pp": 24.44,
+    "comp_ci95_2sided_pp": [
+      15.56,
+      33.33
+    ],
+    "common_finishers_n": 26,
+    "mean_paired_delta_s": 9.112,
+    "median_paired_delta_s": 9.348,
+    "time_ci95_2sided_s": [
+      7.924,
+      10.471
+    ],
+    "wtl_0_5s": {
+      "wins": 12,
+      "ties_finished": 0,
+      "ties_both_failed": 8,
+      "losses": 25
+    }
+  }
+}

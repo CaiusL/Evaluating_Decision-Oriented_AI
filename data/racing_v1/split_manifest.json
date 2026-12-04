@@ -1,0 +1,115 @@
+{
+  "schema_version": "racing_engineer_v1",
+  "objective_version": "completion_then_time_v1",
+  "action_spec_hash": "a65f275a8fff3740",
+  "driver_weights": "jev_rl_v7.mapdata.npz",
+  "driver_sha256": "3bb72934046f5916",
+  "lineage_rule": "All builds, lap snapshots, and counterfactual rollouts stay strictly within their parent episode_seed split.",
+  "splits": {
+    "train": {
+      "seeds": [
+        3201,
+        3202,
+        3203,
+        3204,
+        3205,
+        3206,
+        3207,
+        3208,
+        3209,
+        3210,
+        3211,
+        3212,
+        3213,
+        3214,
+        3215,
+        3216,
+        3217,
+        3218,
+        3219,
+        3220
+      ],
+      "parent_races": 180
+    },
+    "dev": {
+      "seeds": [
+        3301,
+        3302,
+        3303,
+        3304,
+        3305,
+        3306,
+        3307,
+        3308,
+        3309,
+        3310
+      ],
+      "parent_races": 90
+    },
+    "cal": {
+      "seeds": [
+        3401,
+        3402,
+        3403,
+        3404,
+        3405,
+        3406,
+        3407,
+        3408,
+        3409,
+        3410
+      ],
+      "parent_races": 90
+    },
+    "confirm": {
+      "seeds": [
+        3501,
+        3502,
+        3503,
+        3504,
+        3505,
+        3506,
+        3507,
+        3508,
+        3509,
+        3510,
+        3511,
+        3512,
+        3513,
+        3514,
+        3515,
+        3516,
+        3517,
+        3518,
+        3519,
+        3520
+      ],
+      "parent_races": 180
+    },
+    "historical_regression": {
+      "seeds": [
+        2001,
+        2002,
+        2003,
+        2004,
+        2005
+      ],
+      "parent_races": 45
+    }
+  },
+  "excluded_prior_seeds": [
+    101,
+    202,
+    303,
+    404,
+    505,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    3101,
+    3102,
+    3103
+  ]
+}

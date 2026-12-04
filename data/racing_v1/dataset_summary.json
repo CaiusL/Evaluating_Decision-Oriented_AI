@@ -1,0 +1,86 @@
+{
+  "schema_version": "racing_engineer_v1",
+  "wall_s": 349.7,
+  "stats": {
+    "train": {
+      "total": 853,
+      "by_type": {
+        "build": 180,
+        "pace": 673
+      },
+      "by_status": {
+        "resolved": 615,
+        "all_failed": 78,
+        "tie_acceptable_set": 160
+      },
+      "build_gold": {
+        "dry_balanced": 148,
+        "wet_high_downforce": 32
+      },
+      "pace_gold": {
+        "balanced": 105,
+        "push_max": 518,
+        "conserve_tyres": 42,
+        "wet_caution": 8
+      },
+      "sha256": "c7dcce3bd556f2a2"
+    },
+    "dev": {
+      "total": 428,
+      "by_type": {
+        "build": 90,
+        "pace": 338
+      },
+      "by_status": {
+        "resolved": 313,
+        "all_failed": 26,
+        "tie_acceptable_set": 89
+      },
+      "build_gold": {
+        "dry_balanced": 74,
+        "wet_high_downforce": 16
+      },
+      "pace_gold": {
+        "balanced": 42,
+        "conserve_tyres": 28,
+        "push_max": 267,
+        "wet_caution": 1
+      },
+      "sha256": "a91ff8498b627e3e"
+    },
+    "cal": {
+      "total": 433,
+      "by_type": {
+        "build": 90,
+        "pace": 343
+      },
+      "by_status": {
+        "all_failed": 35,
+        "resolved": 302,
+        "tie_acceptable_set": 96
+      },
+      "build_gold": {
+        "dry_balanced": 79,
+        "wet_high_downforce": 11
+      },
+      "pace_gold": {
+        "balanced": 60,
+        "push_max": 263,
+        "conserve_tyres": 19,
+        "wet_caution": 1
+      },
+      "sha256": "7b478bef6994bcaa"
+    }
+  },
+  "lookup_9cell_build": {
+    "crossover_dry": "dry_balanced",
+    "crossover_saturated": "dry_balanced",
+    "crossover_wetting": "dry_balanced",
+    "highland_dry": "wet_high_downforce",
+    "highland_saturated": "dry_balanced",
+    "highland_wetting": "dry_balanced",
+    "parkland_dry": "dry_balanced",
+    "parkland_saturated": "dry_balanced",
+    "parkland_wetting": "dry_balanced"
+  }
+}
