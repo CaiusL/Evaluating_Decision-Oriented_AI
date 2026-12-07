@@ -1,7 +1,7 @@
 # Submission & Version-Identity Guide — Evaluating Decision-Oriented AI (Self-JEV)
 
 **Course:** COMP7608 Large Language Models — Group 19  
-**Authors:** Lok Wang Yi (3036067420) · Lee Ka Chun (3036841175)
+**Authors:** Lok Wang Yi · Lee Ka Chun
 
 ## 1. Repository Scope & Evidence Cutoff
 - **Code & Evidence Companion.** This public repository hosts the evaluation codebase, simulators, analysis scripts, notebooks, data splits, frozen audit outputs, and generated Figure 1 (`thesis/figures/completion_by_time_curves.png`). The full written technical report PDF and LaTeX source are submitted separately in the private course submission archive and intentionally omitted from this public repository.
